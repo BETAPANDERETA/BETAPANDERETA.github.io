@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n';
+import { localeHref, ui } from '../i18n';
+import ArtworkFrame from './ArtworkFrame.astro';
+
+interface Props {
+  locale: Locale;
+  project: CollectionEntry<'projects'>;
+}
+
+const { locale, project } = Astro.props;
+const copy = ui[locale];
+const data = project.data;
+---
+
+<article class="detail band-light" style="min-height:70vh">
+  <div class="wrap">
+    <p class="kicker"><a href={localeHref(locale, '/#work')}>{copy.backToWork}</a></p>
+    {data.categories.includes('helmets') && <p class="kicker"><span class="helmet-badge">{copy.helmetBadge}</span></p>}
+    <h1>{data.title}</h1>
+    <p class="hero__lead" style="color:var(--ink-soft)">{data.summary}</p>
+    <div class="detail__grid" style="margin-top:1.6rem">
+      <ArtworkFrame src={data.image} alt={data.imageAlt} eager />
+      <div>
+        <h2>{copy.specs}</h2>
+        <dl class="spec-list">
+          <div><dt>{copy.engine}</dt><dd>{data.engine}</dd></div>
+          <div><dt>{copy.polycount}</dt><dd>{data.polycount}</dd></div>
+          <div><dt>{copy.textures}</dt><dd>{data.textures}</dd></div>
+          <div><dt>{copy.software}</dt><dd>{data.software}</dd></div>
+          <div><dt>{copy.yearClient}</dt><dd>{data.yearClient}</dd></div>
+        </dl>
+        <div class="cta-row">
+          <a class="btn btn--solid" href={data.artstation}>{copy.artstation}</a>
+          {data.fab && <a class="btn btn--ghost" href={data.fab}>{copy.fabListing}</a>}
+          {data.press && <a class="btn btn--ghost" href={data.press}>{copy.relatedPress}</a>}
+        </div>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:1.8rem; max-width:46rem">
+      <slot />
+    </div>
+  </div>
+</article>

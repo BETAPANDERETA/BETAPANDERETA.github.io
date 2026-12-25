@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n';
+
+const copy = ui.en;
+---
+
+<BaseLayout locale="en" route="/404/" title={copy.notFoundTitle}>
+  <section class="band">
+    <div class="wrap">
+      <h1>{copy.notFoundTitle}</h1>
+      <p>{copy.notFoundBody}</p>
+      <p><a href="/">{copy.notFoundHome}</a></p>
+    </div>
+  </section>
+</BaseLayout>

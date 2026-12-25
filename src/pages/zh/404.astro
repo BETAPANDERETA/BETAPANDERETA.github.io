@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ui } from '../../i18n';
+
+const copy = ui.zh;
+---
+
+<BaseLayout locale="zh" route="/zh/404/" title={copy.notFoundTitle}>
+  <section class="band">
+    <div class="wrap">
+      <h1>{copy.notFoundTitle}</h1>
+      <p>{copy.notFoundBody}</p>
+      <p><a href="/zh/">{copy.notFoundHome}</a></p>
+    </div>
+  </section>
+</BaseLayout>

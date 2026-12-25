@@ -1,0 +1,58 @@
+---
+import type { Locale } from '../i18n';
+import { localeHref, localeMeta, locales, switchLocalePath, ui } from '../i18n';
+import { SITE } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const copy = ui[locale];
+const items = [
+  { href: localeHref(locale, '/#work'), label: copy.work },
+  { href: localeHref(locale, '/#experience'), label: copy.experience },
+  { href: localeHref(locale, '/#talks'), label: copy.talks },
+  { href: localeHref(locale, '/#pipeline'), label: copy.pipeline },
+  { href: localeHref(locale, '/#contact'), label: copy.contact },
+];
+---
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href={localeHref(locale)}>
+      <span class="brand__mark">{SITE.mark}</span>
+      <span class="brand__name">{SITE.handle}</span>
+    </a>
+    <nav class="nav-desktop" aria-label={copy.nav}>
+      {items.map((item) => <a href={item.href}>{item.label}</a>)}
+      <div class="lang-switch" aria-label={copy.language}>
+        {
+          locales.map((code) => (
+            <a
+              href={switchLocalePath(locale, code, route)}
+              hreflang={localeMeta[code].hreflang}
+              lang={localeMeta[code].htmlLang}
+              aria-current={code === locale ? 'true' : undefined}
+            >
+              {localeMeta[code].label}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      data-open-label={copy.openMenu}
+      data-close-label={copy.closeMenu}
+      aria-label={copy.openMenu}
+    >
+      <span class="nav-toggle__icon" aria-hidden="true"></span>
+      <span>{copy.menu}</span>
+    </button>
+  </div>
+</header>

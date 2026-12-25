@@ -1,0 +1,126 @@
+---
+import type { Locale } from '../i18n';
+import { localeMeta, locales, ui } from '../i18n';
+import { SITE, descriptions, pageTitle } from '../lib/site';
+import { absoluteUrl, withBase } from '../lib/urls';
+import Header from '../components/Header.astro';
+import MobileNav from '../components/MobileNav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  route: string;
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { locale, route, title, description, image = SITE.ogImage } = Astro.props;
+const copy = ui[locale];
+const meta = localeMeta[locale];
+const documentTitle = pageTitle(locale, title);
+const summary = description ?? descriptions[locale];
+const canonical = absoluteUrl(route.endsWith('/') ? route : `${route}/`);
+---
+
+<!doctype html>
+<html lang={meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#181a1f" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={summary} />
+    <link rel="canonical" href={canonical} />
+    {
+      locales.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={localeMeta[code].hreflang}
+          href={absoluteUrl(code === 'en' ? route.replace(/^\/zh/, '') || '/' : route.startsWith('/zh') ? route : `/zh${route === '/' ? '/' : route}`)}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(route.replace(/^\/zh/, '') || '/')} />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta property="og:image" content={absoluteUrl(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{copy.skip}</a>
+    <Header locale={locale} route={route} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <MobileNav locale={locale} route={route} />
+    <script is:inline>
+      (() => {
+        const toggle = document.querySelector('.nav-toggle');
+        const overlay = document.getElementById('mobile-nav');
+        if (!(toggle instanceof HTMLButtonElement) || !overlay) return;
+        const panel = overlay.querySelector('.mobile-nav__panel');
+        const closeBtn = overlay.querySelector('.mobile-nav__close');
+        const backdrop = overlay.querySelector('.mobile-nav__backdrop');
+        const focusableSelector = 'a[href], button:not([disabled])';
+
+        const getFocusable = () =>
+          panel ? Array.from(panel.querySelectorAll(focusableSelector)).filter((el) => el instanceof HTMLElement) : [];
+
+        const setOpen = (open) => {
+          overlay.classList.toggle('is-open', open);
+          overlay.hidden = !open;
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? toggle.dataset.closeLabel || 'Close menu' : toggle.dataset.openLabel || 'Open menu');
+          document.documentElement.classList.toggle('nav-locked', open);
+          if (open) {
+            const first = getFocusable()[0];
+            first?.focus();
+          } else {
+            toggle.focus();
+          }
+        };
+
+        toggle.addEventListener('click', () => setOpen(!overlay.classList.contains('is-open')));
+        closeBtn?.addEventListener('click', () => setOpen(false));
+        backdrop?.addEventListener('click', () => setOpen(false));
+        overlay.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+        document.addEventListener('keydown', (event) => {
+          if (!overlay.classList.contains('is-open')) return;
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            setOpen(false);
+            return;
+          }
+          if (event.key !== 'Tab') return;
+          const items = getFocusable();
+          if (!items.length) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

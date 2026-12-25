@@ -1,0 +1,296 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '../i18n';
+import { localeHref, ui } from '../i18n';
+import { SITE, addons, awards, experience, pipeline, press, shipped, talks } from '../lib/site';
+import { withBase } from '../lib/urls';
+import ArtworkFrame from './ArtworkFrame.astro';
+import ProjectCard from './ProjectCard.astro';
+import SurfaceSeam from './SurfaceSeam.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = ui[locale];
+const projects = (await getCollection('projects', ({ data }) => data.locale === locale)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = projects.find((project) => project.data.featured) ?? projects[0];
+const heroLead =
+  locale === 'en'
+    ? 'Tactical helmets and hard-surface props sit alongside modular environment pipelines in Unreal Engine 5, Blender, Plasticity, and Substance, plus custom Blender Python add-ons. Studio credits include TiMi / Tencent, Streamline Studios / PICO VR, Gamecan, Dekogon, Magic Media, Globant, and Wingfox Guangzhou.'
+    : '战术头盔与硬表面道具，配合 Unreal Engine 5、Blender、Plasticity 与 Substance 的模块化场景流程，并具备自制 Blender Python 插件能力。曾参与 TiMi / 腾讯、Streamline Studios / PICO VR、Gamecan、Dekogon、Magic Media、Globant 与广州 Wingfox 等项目。';
+const heroSupport =
+  locale === 'en'
+    ? 'Five-plus years delivering game-ready helmets, environments, and props for global studios. Based in Bogotá, Colombia, and available for remote, contract, and relocation opportunities with AAA teams in the United States, China, and worldwide.'
+    : '五年以上游戏头盔、场景与道具制作经验，现居哥伦比亚波哥大，可远程、合约合作，也可考虑加入美国、中国及其他地区的 3A 团队。';
+---
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="reveal">
+      <p class="eyebrow">{copy.heroEyebrow}</p>
+      <h1>{SITE.name}</h1>
+      <p class="hero__handle" data-decode>{SITE.mark} / {SITE.handle}</p>
+      <p class="hero__lead">{copy.heroRole}</p>
+      <p class="hero__lead">{heroLead}</p>
+      <p class="muted">{heroSupport}</p>
+      <p class="meta-row">{copy.location} · {copy.availability}</p>
+      <div class="cta-row">
+        <a class="btn btn--solid" href="#work">{copy.ctaWork}</a>
+        <a class="btn btn--ghost" href={SITE.artstation}>{copy.ctaArtStation}</a>
+        <a class="btn btn--ghost" href={`mailto:${SITE.email}`}>{copy.ctaEmail}</a>
+        <a class="btn btn--ghost" href="#resume">{copy.ctaResume}</a>
+      </div>
+    </div>
+    {
+      featured && (
+        <a href={localeHref(locale, `/work/${featured.data.slug}`)} class="reveal hero__media">
+          <ArtworkFrame src={featured.data.image} alt={featured.data.imageAlt} eager />
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<div class="stats wrap">
+  <div class="stat"><div class="stat__value">5+</div><div class="stat__label">{copy.yearsStat}</div></div>
+  <div class="stat"><div class="stat__value">6</div><div class="stat__label">{copy.helmetsStat}</div></div>
+  <div class="stat"><div class="stat__value">TiMi · Gamecan</div><div class="stat__label">{copy.studiosStat}</div></div>
+  <div class="stat"><div class="stat__value">19</div><div class="stat__label">{copy.projectsStat}</div></div>
+</div>
+
+<section class="band band-light" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{copy.featured}</p>
+        <h2>{copy.selectedWork}</h2>
+      </div>
+      <a href={SITE.artstation}>{copy.viewAllArtStation}</a>
+    </div>
+    <div class="filter" role="group" aria-label={copy.filterLabel}>
+      <button class="filter__btn" type="button" data-filter="all" aria-pressed="true">{copy.filterAll}</button>
+      <button class="filter__btn" type="button" data-filter="helmets" aria-pressed="false">{copy.filterHelmets}</button>
+      <button class="filter__btn" type="button" data-filter="props" aria-pressed="false">{copy.filterProps}</button>
+      <button class="filter__btn" type="button" data-filter="environments" aria-pressed="false">{copy.filterEnvironments}</button>
+    </div>
+    <div class="work-grid" id="work-grid">
+      {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
+    </div>
+  </div>
+</section>
+
+<SurfaceSeam light />
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{copy.experience}</p>
+        <h2>{copy.studioExperience}</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      {
+        experience[locale].map((job) => (
+          <article class="job">
+            <div>
+              <div class="job__meta">{job.dates}</div>
+              <div class="job__meta">{job.location}</div>
+            </div>
+            <div>
+              <h3>{job.role}</h3>
+              <p class="muted">{job.studio}</p>
+              <ul>
+                {job.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band band-light" id="titles">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{copy.shipped}</p>
+        <h2>{copy.shipped}</h2>
+      </div>
+    </div>
+    <div class="title-grid">
+      {
+        shipped[locale].map((item) => (
+          <article class="card">
+            <p class="kicker">{item.meta}</p>
+            <h3>{'href' in item && item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+            <p>{item.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band" id="talks">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{copy.talks}</p>
+        <h2>{copy.speakingTeaching}</h2>
+      </div>
+    </div>
+    <div class="talk-grid">
+      {
+        talks[locale].map((talk) => (
+          <article class="card">
+            <p class="kicker">{talk.kicker}</p>
+            <h3>{talk.title}</h3>
+            <p>{talk.body}</p>
+            <div class="link-row">
+              {talk.links.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="press-grid" style="margin-top:1.2rem">
+      {
+        press[locale].map((item) => (
+          <article class="card">
+            <p class="kicker">{item.outlet}</p>
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.note}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="title-grid" style="margin-top:1.2rem">
+      {
+        awards[locale].map((award) => (
+          <article class="card">
+            <p class="kicker">The Rookies</p>
+            <h3>{award.title}</h3>
+            <p>{award.meta}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band band-light" id="pipeline">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{copy.pipeline}</p>
+        <h2>{copy.technicalPipeline}</h2>
+      </div>
+    </div>
+    <table class="pipeline-table">
+      <tbody>
+        {
+          pipeline[locale].map((row) => (
+            <tr>
+              <th>{row.group}</th>
+              <td>{row.items}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <div class="section-head" style="margin-top:2.2rem">
+      <h2>{copy.openSource}</h2>
+    </div>
+    <div class="addon-grid">
+      {
+        addons.map((addon) => (
+          <article class="card">
+            <h3><a href={addon.href}>{addon.name}</a></h3>
+            <p>{locale === 'en' ? addon.en : addon.zh}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band" id="resume">
+  <div class="wrap contact-panel">
+    <p class="kicker">{copy.resume}</p>
+    <h2>{copy.ctaResume}</h2>
+    <p class="muted">
+      {
+        locale === 'en'
+          ? 'Verified work history, launched titles, publications, awards, and technical skills.'
+          : '包含经核实的工作经历、已上线项目、出版物、奖项与技术技能。'
+      }
+    </p>
+    <div class="cta-row">
+      <a class="btn btn--solid" href={withBase(SITE.cv)}>{copy.downloadCv}</a>
+      <a class="btn btn--ghost" href={SITE.linkedin}>{copy.linkedin}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-light" id="contact">
+  <div class="wrap contact-panel">
+    <p class="kicker">{copy.contact}</p>
+    <h2>{copy.email}</h2>
+    <a class="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <p>{copy.availability}</p>
+    <div class="link-row">
+      <a href={SITE.artstation}>ArtStation</a>
+      <a href={SITE.linkedin}>{copy.linkedin}</a>
+      <a href={SITE.github}>{copy.github}</a>
+      <a href={SITE.youtube}>{copy.youtube}</a>
+      <a href={SITE.rookies}>{copy.rookies}</a>
+      <a href={SITE.talent}>{copy.talent}</a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll('#work-grid [data-categories]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter') || 'all';
+        const scrollY = window.scrollY;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        cards.forEach((card) => {
+          const categories = (card.getAttribute('data-categories') || '').split(' ');
+          const show = filter === 'all' || categories.includes(filter);
+          card.toggleAttribute('hidden', !show);
+        });
+        window.scrollTo(0, scrollY);
+      });
+    });
+
+    const target = document.querySelector('[data-decode]');
+    if (!(target instanceof HTMLElement) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const finalText = target.textContent || '';
+    const glyphs = 'BETA3DART/#';
+    let frame = 0;
+    const tick = () => {
+      frame += 1;
+      target.textContent = finalText
+        .split('')
+        .map((char, index) => (index < frame / 2 ? char : glyphs[Math.floor(Math.random() * glyphs.length)]))
+        .join('');
+      if (frame / 2 < finalText.length) requestAnimationFrame(tick);
+      else target.textContent = finalText;
+    };
+    requestAnimationFrame(tick);
+  })();
+</script>

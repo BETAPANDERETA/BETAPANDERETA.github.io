@@ -1,0 +1,26 @@
+---
+import { withBase } from '../lib/urls';
+
+interface Props {
+  src: string;
+  alt: string;
+  eager?: boolean;
+}
+
+const { src, alt, eager = false } = Astro.props;
+const webp = src.replace(/\.jpg$/i, '.webp');
+---
+
+<figure class="artwork-frame">
+  <picture>
+    <source srcset={withBase(webp)} type="image/webp" />
+    <img
+      src={withBase(src)}
+      alt={alt}
+      width="1400"
+      height="788"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </picture>
+</figure>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n';
+import { localeHref, ui } from '../i18n';
+import ArtworkFrame from './ArtworkFrame.astro';
+
+interface Props {
+  locale: Locale;
+  project: CollectionEntry<'projects'>;
+}
+
+const { locale, project } = Astro.props;
+const copy = ui[locale];
+const data = project.data;
+---
+
+<a
+  class:list={['project-card', { 'project-card--lead': data.lead, 'project-card--helmet': data.categories.includes('helmets') }]}
+  href={localeHref(locale, `/work/${data.slug}`)}
+  data-categories={data.categories.join(' ')}
+>
+  <ArtworkFrame src={data.image} alt={data.imageAlt} />
+  <div class="project-card__body">
+    <p class="kicker">
+      {data.categories.includes('helmets') && <span class="helmet-badge">{copy.helmetBadge}</span>}
+      {data.yearClient}
+    </p>
+    <h3>{data.title}</h3>
+    <p class="muted">{data.summary}</p>
+    <div class="specs">
+      <span>{copy.engine}: {data.engine}</span>
+      <span>{copy.polycount}: {data.polycount}</span>
+      <span>{copy.textures}: {data.textures}</span>
+      <span>{copy.software}: {data.software}</span>
+    </div>
+  </div>
+</a>

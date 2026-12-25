@@ -1,0 +1,41 @@
+---
+import type { Locale } from '../i18n';
+import { localeHref, localeMeta, locales, switchLocalePath, ui } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const copy = ui[locale];
+const items = [
+  { href: localeHref(locale, '/#work'), label: copy.work },
+  { href: localeHref(locale, '/#experience'), label: copy.experience },
+  { href: localeHref(locale, '/#talks'), label: copy.talks },
+  { href: localeHref(locale, '/#pipeline'), label: copy.pipeline },
+  { href: localeHref(locale, '/#contact'), label: copy.contact },
+];
+---
+
+<div id="mobile-nav" class="mobile-nav" hidden>
+  <button class="mobile-nav__backdrop" type="button" tabindex="-1" aria-label={copy.closeMenu}></button>
+  <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label={copy.menu}>
+    <div class="mobile-nav__top">
+      <span class="brand__mark">BETA</span>
+      <button class="mobile-nav__close" type="button">{copy.closeMenu}</button>
+    </div>
+    <nav aria-label={copy.nav}>
+      {items.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="lang-switch" aria-label={copy.language}>
+      {
+        locales.map((code) => (
+          <a href={switchLocalePath(locale, code, route)} hreflang={localeMeta[code].hreflang} lang={localeMeta[code].htmlLang}>
+            {localeMeta[code].nativeLabel}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</div>
