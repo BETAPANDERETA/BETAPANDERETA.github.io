@@ -159,8 +159,6 @@ const t =
     <div class="cta-row">
       <a class="btn btn--solid" href="#work">{copy.ctaWork}</a>
       <a class="btn btn--ghost" href={SITE.artstation}>{copy.ctaArtStation}</a>
-      <a class="btn btn--ghost" href={`mailto:${SITE.email}`}>{copy.ctaEmail}</a>
-      <a class="btn btn--ghost" href={withBase(SITE.cv)}>{copy.ctaResume}</a>
     </div>
   </div>
 
@@ -247,7 +245,6 @@ const t =
     <div class="reveal about__text">
       {t.aboutBody.map((p) => <p>{p}</p>)}
       <div class="cta-row">
-        <a class="btn btn--ghost" href={withBase(SITE.cv)}>{copy.downloadCv}</a>
         <a class="btn btn--ghost" href="#experience">{copy.experience}</a>
       </div>
     </div>
@@ -315,38 +312,50 @@ const t =
 
 <section class="band" id="talks">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head reveal talks-head">
       <div>
-        <p class="kicker">{copy.talks}</p>
+        <p class="section-index mono">03</p>
+        <p class="kicker">{copy.speakingLabel}</p>
         <h2>{copy.speakingTeaching}</h2>
       </div>
     </div>
-    <div class="talk-grid">
+    <div class="talks-grid">
       {
         talks[locale].map((talk) => (
-          <article class="card reveal">
-            <p class="kicker">{talk.kicker}</p>
-            <h3>{talk.title}</h3>
-            <p>{talk.body}</p>
-            <div class="link-row">
-              {talk.links.map((link) => (
-                <a href={link.href}>{link.label}</a>
-              ))}
+          <article class="talk-row reveal">
+            <a class="talk-row__thumb" href={talk.links[0].href} tabindex="-1" aria-hidden="true">
+              <img src={withBase(talk.image)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+            </a>
+            <time class="talk-row__date">
+              <span class="talk-row__month">{talk.month}</span>
+              <span class="talk-row__year">{talk.year}</span>
+            </time>
+            <div class="talk-row__content">
+              <p class="kicker">{talk.kicker}</p>
+              <h3><a href={talk.links[0].href}>{talk.title}</a></h3>
+              <p class="talk-row__desc">{talk.body}</p>
+              <div class="link-row">
+                {talk.links.map((link) => (
+                  <a href={link.href}>{link.label}</a>
+                ))}
+              </div>
             </div>
+            <span class="talk-row__arrow" aria-hidden="true">→</span>
           </article>
         ))
       }
     </div>
-    <div class="press-grid">
-      {
-        press[locale].map((item) => (
-          <article class="card reveal">
-            <p class="kicker">{item.outlet}</p>
-            <h3><a href={item.href}>{item.title}</a></h3>
-            <p>{item.note}</p>
-          </article>
-        ))
-      }
+  </div>
+</section>
+
+<section class="band band--raised" id="awards">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-index mono">04</p>
+        <p class="kicker">{copy.awardsLabel}</p>
+        <h2>{copy.awardsTitle}</h2>
+      </div>
     </div>
     <div class="title-grid">
       {
@@ -355,6 +364,29 @@ const t =
             <p class="kicker">The Rookies</p>
             <h3>{award.title}</h3>
             <p>{award.meta}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band" id="press">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-index mono">05</p>
+        <p class="kicker">{copy.pressLabel}</p>
+        <h2>{copy.pressTitle}</h2>
+      </div>
+    </div>
+    <div class="press-grid">
+      {
+        press[locale].map((item) => (
+          <article class="card reveal">
+            <p class="kicker">{item.outlet}</p>
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.note}</p>
           </article>
         ))
       }
@@ -401,15 +433,13 @@ const t =
 <section class="band contact" id="contact">
   <div class="wrap contact-panel reveal">
     <p class="kicker">{copy.contact}</p>
-    <h2>{copy.email}</h2>
-    <a class="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <h2>{copy.contactTitle}</h2>
     <p class="muted">{copy.availability}</p>
     <div class="cta-row">
-      <a class="btn btn--solid" href={withBase(SITE.cv)}>{copy.downloadCv}</a>
-      <a class="btn btn--ghost" href={SITE.linkedin}>{copy.linkedin}</a>
+      <a class="btn btn--solid" href={SITE.linkedin}>{copy.linkedin}</a>
+      <a class="btn btn--ghost" href={SITE.artstation}>ArtStation</a>
     </div>
     <div class="link-row">
-      <a href={SITE.artstation}>ArtStation</a>
       <a href={SITE.github}>{copy.github}</a>
       <a href={SITE.youtube}>{copy.youtube}</a>
       <a href={SITE.rookies}>{copy.rookies}</a>

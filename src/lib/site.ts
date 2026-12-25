@@ -4,14 +4,12 @@ export const SITE = {
   name: 'Leonardo Betancur Díaz',
   handle: 'beta3dart',
   mark: 'BETA',
-  email: 'betaleonardo2017@gmail.com',
   artstation: 'https://www.artstation.com/beta3dart',
   linkedin: 'https://www.linkedin.com/in/leonardo-betancur-diaz-ab82b5228',
   github: 'https://github.com/BETAPANDERETA',
   youtube: 'https://www.youtube.com/channel/UCC3szOLAW2Xn3DNMomYFIcw',
   rookies: 'https://www.therookies.co/u/BETA',
   talent: 'https://80.lv/talent/p/leonardof-betancurd',
-  cv: '/cv/leonardo-betancur-diaz-cv.pdf',
   ogImage: '/images/og.jpg',
 } as const;
 
@@ -231,6 +229,9 @@ export const talks = {
   en: [
     {
       kicker: 'Blender Conference 2025 · Amsterdam',
+      image: '/images/talks/bcon25.jpg',
+      month: 'Sep',
+      year: '2025',
       title: 'The Sculpting, Modeling and Node tools — key players in the game art pipeline',
       body: 'How Blender sculpting, modeling, and node tools sit inside production pipelines for environment, prop art, and character concepting.',
       links: [
@@ -241,6 +242,9 @@ export const talks = {
     },
     {
       kicker: 'Be with Artists 115 · Trinumedia · 2026',
+      image: '/images/talks/be-with-artists-115.jpg',
+      month: 'Live',
+      year: '2026',
       title: 'Career & Work in Games',
       body: 'Live Q&A on game-art career path, studio collaboration, and production sculpting and asset work.',
       links: [
@@ -250,10 +254,13 @@ export const talks = {
     },
     {
       kicker: 'Wingfox · Guangzhou · 2022',
+      image: '/images/talks/wingfox-scifi-course.jpg',
+      month: 'Feb',
+      year: '2022',
       title: 'Sci-Fi Environment Creation — Decals & Trimsheets',
       body: '39-hour, 116-lesson course on modular sci-fi environments in Blender, Substance Painter, Marmoset, and Unreal Engine 5.',
       links: [
-        { label: 'Course', href: 'https://www.wingfox.com/c/8879' },
+        { label: 'Course', href: 'https://www.wingfox.com/c/8879_1528_23593' },
         { label: '80 Level', href: 'https://80.lv/articles/creating-a-realistic-sci-fi-environment-with-substance-painter-and-ue5' },
       ],
     },
@@ -261,6 +268,9 @@ export const talks = {
   zh: [
     {
       kicker: 'Blender 大会 2025 · 阿姆斯特丹',
+      image: '/images/talks/bcon25.jpg',
+      month: '9月',
+      year: '2025',
       title: '雕刻、建模与节点工具：游戏美术流程中的关键角色',
       body: '讲解如何把 Blender 的雕刻、建模与节点工具接入场景、道具与角色概念的实际制作流程。中文观众可直接在哔哩哔哩观看。',
       links: [
@@ -271,6 +281,9 @@ export const talks = {
     },
     {
       kicker: 'Be with Artists 115 · Trinumedia · 2026',
+      image: '/images/talks/be-with-artists-115.jpg',
+      month: '直播',
+      year: '2026',
       title: '游戏行业职业路径与制作经验',
       body: '直播问答，讨论游戏美术职业发展、工作室协作，以及雕刻与资产制作实践。',
       links: [
@@ -280,10 +293,13 @@ export const talks = {
     },
     {
       kicker: 'Wingfox 翼狐 · 广州 · 2022',
+      image: '/images/talks/wingfox-scifi-course.jpg',
+      month: '2月',
+      year: '2022',
       title: '科幻场景制作 — 贴花与 Trimsheet',
       body: '39 小时、116 课时课程，覆盖 Blender、Substance Painter、Marmoset 与 Unreal Engine 5 的模块化科幻场景流程。',
       links: [
-        { label: '课程', href: 'https://www.wingfox.com/c/8879' },
+        { label: '课程', href: 'https://www.wingfox.com/c/8879_1528_23593' },
         { label: '80 Level', href: 'https://80.lv/articles/creating-a-realistic-sci-fi-environment-with-substance-painter-and-ue5' },
       ],
     },
