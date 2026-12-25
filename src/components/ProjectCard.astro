@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n';
-import { localeHref, ui } from '../i18n';
+import { localeHref } from '../i18n';
 import ArtworkFrame from './ArtworkFrame.astro';
 
 interface Props {
@@ -10,28 +10,31 @@ interface Props {
 }
 
 const { locale, project } = Astro.props;
-const copy = ui[locale];
 const data = project.data;
+const index = String(data.order).padStart(2, '0');
+const categoryLabel = {
+  en: { environments: 'Environment', props: 'Prop', helmets: 'Helmet' },
+  zh: { environments: '场景', props: '道具', helmets: '头盔' },
+} as const;
+const category = data.categories[0];
 ---
 
 <a
-  class:list={['project-card', { 'project-card--lead': data.lead, 'project-card--helmet': data.categories.includes('helmets') }]}
+  class="project-card reveal"
   href={localeHref(locale, `/work/${data.slug}`)}
   data-categories={data.categories.join(' ')}
 >
-  <ArtworkFrame src={data.image} alt={data.imageAlt} />
+  <div class="project-card__media">
+    <ArtworkFrame src={data.image} alt={data.imageAlt} />
+    <span class="project-card__index mono" aria-hidden="true">{index}</span>
+  </div>
   <div class="project-card__body">
     <p class="kicker">
-      {data.categories.includes('helmets') && <span class="helmet-badge">{copy.helmetBadge}</span>}
-      {data.yearClient}
+      <span class="project-card__num">{index}</span>
+      <span>{categoryLabel[locale][category]}</span>
+      <span class="project-card__year">{data.yearClient}</span>
     </p>
     <h3>{data.title}</h3>
-    <p class="muted">{data.summary}</p>
-    <div class="specs">
-      <span>{copy.engine}: {data.engine}</span>
-      <span>{copy.polycount}: {data.polycount}</span>
-      <span>{copy.textures}: {data.textures}</span>
-      <span>{copy.software}: {data.software}</span>
-    </div>
+    <p class="muted project-card__summary">{data.summary}</p>
   </div>
 </a>

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n';
 import { localeHref, ui } from '../i18n';
+import { withBase } from '../lib/urls';
 import ArtworkFrame from './ArtworkFrame.astro';
 
 interface Props {
@@ -12,15 +13,67 @@ interface Props {
 const { locale, project } = Astro.props;
 const copy = ui[locale];
 const data = project.data;
+const index = String(data.order).padStart(2, '0');
+
+const videos: Record<string, { src: string; poster: string; en: string; zh: string; loop?: boolean }> = {
+  'space-station-room': {
+    src: '/videos/space-station-breakdown.mp4',
+    poster: '/images/projects/space-station-room.jpg',
+    en: 'Full breakdown — WILKA WARA · Sector 01',
+    zh: '完整分解 — WILKA WARA · Sector 01',
+  },
+  'russian-marlit-helmet': {
+    src: '/videos/helmet-dark-loop.mp4',
+    poster: '/videos/helmet-dark-poster.jpg',
+    en: 'Unreal Engine lookdev turntable',
+    zh: 'Unreal Engine Lookdev 转台展示',
+    loop: true,
+  },
+  '6b47-helmet': {
+    src: '/videos/helmet-camo-turnaround.mp4',
+    poster: '/videos/helmet-camo-poster.jpg',
+    en: 'Unreal Engine turnaround with night-vision lighting',
+    zh: 'Unreal Engine 转台展示（含夜视灯光）',
+    loop: true,
+  },
+};
+const video = videos[data.slug];
+const categoryLabel = {
+  en: { environments: 'Environment', props: 'Prop', helmets: 'Helmet' },
+  zh: { environments: '场景', props: '道具', helmets: '头盔' },
+} as const;
 ---
 
-<article class="detail band-light" style="min-height:70vh">
+<article class="detail">
   <div class="wrap">
-    <p class="kicker"><a href={localeHref(locale, '/#work')}>{copy.backToWork}</a></p>
-    {data.categories.includes('helmets') && <p class="kicker"><span class="helmet-badge">{copy.helmetBadge}</span></p>}
-    <h1>{data.title}</h1>
-    <p class="hero__lead" style="color:var(--ink-soft)">{data.summary}</p>
-    <div class="detail__grid" style="margin-top:1.6rem">
+    <p class="kicker detail__back"><a href={localeHref(locale, '/#work')}>← {copy.backToWork}</a></p>
+    <div class="detail__head">
+      <p class="detail__index" aria-hidden="true">{index}</p>
+      <div>
+        <p class="kicker">{categoryLabel[locale][data.categories[0]]} · {data.yearClient}</p>
+        <h1>{data.title}</h1>
+        <p class="detail__summary">{data.summary}</p>
+      </div>
+    </div>
+
+    {
+      video && (
+        <figure class="detail__video">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            loop={video.loop}
+            poster={withBase(video.poster)}
+          >
+            <source src={withBase(video.src)} type="video/mp4" />
+          </video>
+          <figcaption class="mono">{locale === 'en' ? video.en : video.zh}</figcaption>
+        </figure>
+      )
+    }
+
+    <div class="detail__grid">
       <ArtworkFrame src={data.image} alt={data.imageAlt} eager />
       <div>
         <h2>{copy.specs}</h2>
@@ -38,7 +91,7 @@ const data = project.data;
         </div>
       </div>
     </div>
-    <div class="prose" style="margin-top:1.8rem; max-width:46rem">
+    <div class="prose">
       <slot />
     </div>
   </div>

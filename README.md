@@ -1,6 +1,6 @@
 # Leonardo Betancur Díaz · BETA
 
-Static portfolio for 3D Environment, Prop, and Helmet Artist Leonardo Betancur Díaz (`beta3dart`). Built with Astro for GitHub Pages at [https://betapandereta.github.io/](https://betapandereta.github.io/). The portfolio lists all 19 public ArtStation projects in the same order as ArtStation.
+Static portfolio for 3D Environment & Prop Artist Leonardo Betancur Díaz (`beta3dart`). Built with Astro for GitHub Pages at [https://betapandereta.github.io/](https://betapandereta.github.io/). The portfolio lists all 19 public ArtStation projects in the same order as ArtStation.
 
 - English: `/`
 - Simplified Chinese: `/zh/`

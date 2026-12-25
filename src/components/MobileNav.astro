@@ -1,6 +1,8 @@
 ---
 import type { Locale } from '../i18n';
 import { localeHref, localeMeta, locales, switchLocalePath, ui } from '../i18n';
+import { SITE } from '../lib/site';
+import { withBase } from '../lib/urls';
 
 interface Props {
   locale: Locale;
@@ -9,8 +11,10 @@ interface Props {
 
 const { locale, route } = Astro.props;
 const copy = ui[locale];
+const aboutLabel = locale === 'en' ? 'About' : '关于';
 const items = [
   { href: localeHref(locale, '/#work'), label: copy.work },
+  { href: localeHref(locale, '/#about'), label: aboutLabel },
   { href: localeHref(locale, '/#experience'), label: copy.experience },
   { href: localeHref(locale, '/#talks'), label: copy.talks },
   { href: localeHref(locale, '/#pipeline'), label: copy.pipeline },
@@ -22,11 +26,13 @@ const items = [
   <button class="mobile-nav__backdrop" type="button" tabindex="-1" aria-label={copy.closeMenu}></button>
   <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label={copy.menu}>
     <div class="mobile-nav__top">
-      <span class="brand__mark">BETA</span>
+      <span class="brand__mark">{SITE.mark} · LEONARDO BETANCUR</span>
       <button class="mobile-nav__close" type="button">{copy.closeMenu}</button>
     </div>
     <nav aria-label={copy.nav}>
-      {items.map((item) => <a href={item.href}>{item.label}</a>)}
+      {items.map((item, i) => (
+        <a href={item.href}><span class="mono mobile-nav__num">0{i + 1}</span>{item.label}</a>
+      ))}
     </nav>
     <div class="lang-switch" aria-label={copy.language}>
       {
@@ -37,5 +43,6 @@ const items = [
         ))
       }
     </div>
+    <a class="mobile-nav__cv mono" href={withBase(SITE.cv)}>{copy.downloadCv}</a>
   </div>
 </div>

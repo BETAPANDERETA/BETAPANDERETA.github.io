@@ -6,7 +6,6 @@ import { SITE, addons, awards, experience, pipeline, press, shipped, talks } fro
 import { withBase } from '../lib/urls';
 import ArtworkFrame from './ArtworkFrame.astro';
 import ProjectCard from './ProjectCard.astro';
-import SurfaceSeam from './SurfaceSeam.astro';
 
 interface Props {
   locale: Locale;
@@ -17,65 +16,221 @@ const copy = ui[locale];
 const projects = (await getCollection('projects', ({ data }) => data.locale === locale)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const featured = projects.find((project) => project.data.featured) ?? projects[0];
-const heroLead =
+const bySlug = (slug: string) => projects.find((p) => p.data.slug === slug);
+const sector = bySlug('sector-00-hangar');
+
+const t =
   locale === 'en'
-    ? 'Tactical helmets and hard-surface props sit alongside modular environment pipelines in Unreal Engine 5, Blender, Plasticity, and Substance, plus custom Blender Python add-ons. Studio credits include TiMi / Tencent, Streamline Studios / PICO VR, Gamecan, Dekogon, Magic Media, Globant, and Wingfox Guangzhou.'
-    : '战术头盔与硬表面道具，配合 Unreal Engine 5、Blender、Plasticity 与 Substance 的模块化场景流程，并具备自制 Blender Python 插件能力。曾参与 TiMi / 腾讯、Streamline Studios / PICO VR、Gamecan、Dekogon、Magic Media、Globant 与广州 Wingfox 等项目。';
-const heroSupport =
-  locale === 'en'
-    ? 'Five-plus years delivering game-ready helmets, environments, and props for global studios. Based in Bogotá, Colombia, and available for remote, contract, and relocation opportunities with AAA teams in the United States, China, and worldwide.'
-    : '五年以上游戏头盔、场景与道具制作经验，现居哥伦比亚波哥大，可远程、合约合作，也可考虑加入美国、中国及其他地区的 3A 团队。';
+    ? {
+        eyebrow: '3D Environment & Prop Artist · Bogotá, Colombia',
+        role: '3D Environment & Prop Artist',
+        lead: 'Five-plus years in AAA and AA game production, building modular environments, hard-surface props, and real-time scenes in Unreal Engine 5 and Blender, plus custom Blender Python tools.',
+        support:
+          'Studio credits include TiMi / Tencent, Streamline Studios / PICO VR, Gamecan, Dekogon, Magic Media, Globant, and Wingfox Guangzhou. Open to remote, contract, and relocation opportunities with AAA teams in the United States, China, and worldwide.',
+        scroll: 'Scroll down',
+        highlightsKicker: 'Highlights',
+        highlightsTitle: 'Motion & environment studies',
+        highlights: [
+          {
+            n: '01',
+            title: 'Space Station Room',
+            meta: 'Environment walkthrough · shader & wireframe breakdown',
+            body: 'A UE5 sci-fi rest-room environment built with trimsheets, decals, and procedural materials for EGEORED / Dekogon.',
+            slug: 'space-station-room',
+            video: '/videos/hero-environment-loop.mp4',
+            poster: '/videos/hero-environment-poster.jpg',
+          },
+          {
+            n: '02',
+            title: 'Real-Time Hard-Surface Prop',
+            meta: 'Unreal Engine 5 lookdev turntable',
+            body: 'Real-time lookdev of a game-ready hard-surface prop, with cloth, masks, and material response lit in Unreal Engine.',
+            slug: 'russian-marlit-helmet',
+            video: '/videos/helmet-dark-loop.mp4',
+            poster: '/videos/helmet-dark-poster.jpg',
+          },
+          {
+            n: '03',
+            title: 'SECTOR 00 — Mining Space Station',
+            meta: 'Modular UE environment · featured in 80 Level & Games Artist UK',
+            body: 'A large-scale modular hangar environment built in Blender and textured in Substance Painter for a short-film collaboration.',
+            slug: 'sector-00-hangar',
+          },
+        ],
+        viewProject: 'View project',
+        archiveKicker: 'Archive',
+        archiveTitle: 'All 19 projects',
+        archiveNote: 'In the same order as ArtStation.',
+        aboutKicker: 'About',
+        aboutTitle: 'Environments, props, and the tools behind them',
+        aboutBody: [
+          'I am Leonardo Betancur Díaz (BETA), a 3D Environment & Prop Artist based in Bogotá, Colombia, with more than five years of experience in AAA and AA game production.',
+          'My work focuses on modular sci-fi and realistic environments, hard-surface props, and real-time lighting in Unreal Engine, supported by custom Blender Python add-ons that speed up scattering and wireframe breakdowns.',
+        ],
+        aboutStats: [
+          { v: '5+', l: copy.yearsStat },
+          { v: '19', l: copy.projectsStat },
+          { v: 'TiMi · Gamecan', l: copy.studiosStat },
+          { v: 'UE5 · Blender', l: 'Core pipeline' },
+        ],
+      }
+    : {
+        eyebrow: '三维场景与道具美术 · 哥伦比亚 · 波哥大',
+        role: '三维场景与道具美术',
+        lead: '五年以上 3A / 2A 游戏制作经验，使用 Unreal Engine 5 与 Blender 打造模块化场景、硬表面道具与实时画面，并开发自制 Blender Python 工具。',
+        support:
+          '曾参与 TiMi / 腾讯、Streamline Studios / PICO VR、Gamecan、Dekogon、Magic Media、Globant 与广州 Wingfox 等项目。可远程、合约合作，也可考虑加入美国、中国及其他地区的 3A 团队。',
+        scroll: '向下滚动',
+        highlightsKicker: '精选',
+        highlightsTitle: '动态与场景研究',
+        highlights: [
+          {
+            n: '01',
+            title: 'Space Station Room 空间站房间',
+            meta: '场景漫游 · 着色器与线框分解',
+            body: '为 EGEORED / Dekogon 制作的 UE5 科幻休息室场景，采用 Trimsheet、贴花与程序化材质。',
+            slug: 'space-station-room',
+            video: '/videos/hero-environment-loop.mp4',
+            poster: '/videos/hero-environment-poster.jpg',
+          },
+          {
+            n: '02',
+            title: '实时硬表面道具',
+            meta: 'Unreal Engine 5 Lookdev 转台展示',
+            body: '可进游戏的硬表面道具实时 Lookdev，在 Unreal Engine 中呈现布料、面罩与材质表现。',
+            slug: 'russian-marlit-helmet',
+            video: '/videos/helmet-dark-loop.mp4',
+            poster: '/videos/helmet-dark-poster.jpg',
+          },
+          {
+            n: '03',
+            title: 'SECTOR 00 — 采矿空间站',
+            meta: '模块化 UE 场景 · 获 80 Level 与 Games Artist UK 报道',
+            body: '为短片合作项目制作的大型模块化机库场景，使用 Blender 建模、Substance Painter 贴图。',
+            slug: 'sector-00-hangar',
+          },
+        ],
+        viewProject: '查看项目',
+        archiveKicker: '作品档案',
+        archiveTitle: '全部 19 个项目',
+        archiveNote: '顺序与 ArtStation 一致。',
+        aboutKicker: '关于',
+        aboutTitle: '场景、道具，以及背后的工具',
+        aboutBody: [
+          '我是 Leonardo Betancur Díaz（BETA），一名常驻哥伦比亚波哥大的三维场景与道具美术，拥有五年以上 3A 与 2A 游戏制作经验。',
+          '我的作品聚焦模块化科幻与写实场景、硬表面道具以及 Unreal Engine 实时灯光，并结合自制 Blender Python 插件提升散布与线框分解的效率。',
+        ],
+        aboutStats: [
+          { v: '5+', l: copy.yearsStat },
+          { v: '19', l: copy.projectsStat },
+          { v: 'TiMi · Gamecan', l: copy.studiosStat },
+          { v: 'UE5 · Blender', l: '核心流程' },
+        ],
+      };
 ---
 
-<section class="hero">
-  <div class="wrap hero__grid">
-    <div class="reveal">
-      <p class="eyebrow">{copy.heroEyebrow}</p>
-      <h1>{SITE.name}</h1>
-      <p class="hero__handle" data-decode>{SITE.mark} / {SITE.handle}</p>
-      <p class="hero__lead">{copy.heroRole}</p>
-      <p class="hero__lead">{heroLead}</p>
-      <p class="muted">{heroSupport}</p>
-      <p class="meta-row">{copy.location} · {copy.availability}</p>
-      <div class="cta-row">
-        <a class="btn btn--solid" href="#work">{copy.ctaWork}</a>
-        <a class="btn btn--ghost" href={SITE.artstation}>{copy.ctaArtStation}</a>
-        <a class="btn btn--ghost" href={`mailto:${SITE.email}`}>{copy.ctaEmail}</a>
-        <a class="btn btn--ghost" href="#resume">{copy.ctaResume}</a>
-      </div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={withBase('/videos/hero-environment-poster.jpg')}
+      data-hero-video
+    >
+      <source src={withBase('/videos/hero-environment-loop.mp4')} type="video/mp4" />
+    </video>
+    <div class="hero__vignette"></div>
+  </div>
+  <div class="hero__frame" aria-hidden="true"></div>
+
+  <div class="wrap hero__content">
+    <p class="eyebrow hero__eyebrow"><span class="dot"></span>{t.eyebrow}</p>
+    <h1 id="hero-title" class="hero__title">
+      <span>Leonardo</span>
+      <span>Betancur Díaz</span>
+    </h1>
+    <p class="hero__role">{t.role}</p>
+    <p class="hero__lead">{t.lead}</p>
+    <p class="hero__support">{t.support}</p>
+    <div class="cta-row">
+      <a class="btn btn--solid" href="#work">{copy.ctaWork}</a>
+      <a class="btn btn--ghost" href={SITE.artstation}>{copy.ctaArtStation}</a>
+      <a class="btn btn--ghost" href={`mailto:${SITE.email}`}>{copy.ctaEmail}</a>
+      <a class="btn btn--ghost" href={withBase(SITE.cv)}>{copy.ctaResume}</a>
     </div>
-    {
-      featured && (
-        <a href={localeHref(locale, `/work/${featured.data.slug}`)} class="reveal hero__media">
-          <ArtworkFrame src={featured.data.image} alt={featured.data.imageAlt} eager />
-        </a>
-      )
-    }
+  </div>
+
+  <a class="hero__scroll" href="#highlights">
+    <span>{t.scroll}</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+  <p class="hero__corner" aria-hidden="true">BETA / {SITE.handle} · SECTOR 01</p>
+</section>
+
+<section class="band highlights" id="highlights">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">{t.highlightsKicker}</p>
+        <h2>{t.highlightsTitle}</h2>
+      </div>
+      <p class="section-index mono">01 — 03</p>
+    </div>
+    <div class="highlight-list">
+      {
+        t.highlights.map((h, i) => (
+          <article class:list={['highlight', 'reveal', { 'highlight--flip': i % 2 === 1 }]}>
+            <a class="highlight__media" href={localeHref(locale, `/work/${h.slug}`)} tabindex="-1" aria-hidden="true">
+              {h.video ? (
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster={withBase(h.poster!)}
+                  data-loop-video
+                >
+                  <source src={withBase(h.video)} type="video/mp4" />
+                </video>
+              ) : (
+                sector && <ArtworkFrame src={sector.data.image} alt="" />
+              )}
+            </a>
+            <div class="highlight__body">
+              <p class="highlight__num">{h.n}</p>
+              <p class="kicker">{h.meta}</p>
+              <h3>{h.title}</h3>
+              <p class="muted">{h.body}</p>
+              <a class="text-link" href={localeHref(locale, `/work/${h.slug}`)}>
+                {t.viewProject} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </div>
 </section>
 
-<div class="stats wrap">
-  <div class="stat"><div class="stat__value">5+</div><div class="stat__label">{copy.yearsStat}</div></div>
-  <div class="stat"><div class="stat__value">6</div><div class="stat__label">{copy.helmetsStat}</div></div>
-  <div class="stat"><div class="stat__value">TiMi · Gamecan</div><div class="stat__label">{copy.studiosStat}</div></div>
-  <div class="stat"><div class="stat__value">19</div><div class="stat__label">{copy.projectsStat}</div></div>
-</div>
-
-<section class="band band-light" id="work">
+<section class="band archive" id="work">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
-        <p class="kicker">{copy.featured}</p>
-        <h2>{copy.selectedWork}</h2>
+        <p class="kicker">{t.archiveKicker}</p>
+        <h2>{t.archiveTitle}</h2>
+        <p class="muted section-note">{t.archiveNote}</p>
       </div>
-      <a href={SITE.artstation}>{copy.viewAllArtStation}</a>
+      <a class="text-link" href={SITE.artstation}>{copy.viewAllArtStation} <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="filter" role="group" aria-label={copy.filterLabel}>
+    <div class="filter reveal" role="group" aria-label={copy.filterLabel}>
       <button class="filter__btn" type="button" data-filter="all" aria-pressed="true">{copy.filterAll}</button>
-      <button class="filter__btn" type="button" data-filter="helmets" aria-pressed="false">{copy.filterHelmets}</button>
-      <button class="filter__btn" type="button" data-filter="props" aria-pressed="false">{copy.filterProps}</button>
       <button class="filter__btn" type="button" data-filter="environments" aria-pressed="false">{copy.filterEnvironments}</button>
+      <button class="filter__btn" type="button" data-filter="props" aria-pressed="false">{copy.filterProps}</button>
+      <button class="filter__btn" type="button" data-filter="helmets" aria-pressed="false">{copy.filterHelmets}</button>
     </div>
     <div class="work-grid" id="work-grid">
       {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
@@ -83,11 +238,30 @@ const heroSupport =
   </div>
 </section>
 
-<SurfaceSeam light />
+<section class="band about" id="about">
+  <div class="wrap about__grid">
+    <div class="reveal">
+      <p class="kicker">{t.aboutKicker}</p>
+      <h2>{t.aboutTitle}</h2>
+    </div>
+    <div class="reveal about__text">
+      {t.aboutBody.map((p) => <p>{p}</p>)}
+      <div class="cta-row">
+        <a class="btn btn--ghost" href={withBase(SITE.cv)}>{copy.downloadCv}</a>
+        <a class="btn btn--ghost" href="#experience">{copy.experience}</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stats reveal">
+    {t.aboutStats.map((s) => (
+      <div class="stat"><div class="stat__value">{s.v}</div><div class="stat__label">{s.l}</div></div>
+    ))}
+  </div>
+</section>
 
 <section class="band" id="experience">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
         <p class="kicker">{copy.experience}</p>
         <h2>{copy.studioExperience}</h2>
@@ -96,14 +270,14 @@ const heroSupport =
     <div class="timeline">
       {
         experience[locale].map((job) => (
-          <article class="job">
+          <article class="job reveal">
             <div>
               <div class="job__meta">{job.dates}</div>
               <div class="job__meta">{job.location}</div>
             </div>
             <div>
               <h3>{job.role}</h3>
-              <p class="muted">{job.studio}</p>
+              <p class="job__studio">{job.studio}</p>
               <ul>
                 {job.points.map((point) => (
                   <li>{point}</li>
@@ -117,9 +291,9 @@ const heroSupport =
   </div>
 </section>
 
-<section class="band band-light" id="titles">
+<section class="band band--raised" id="titles">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
         <p class="kicker">{copy.shipped}</p>
         <h2>{copy.shipped}</h2>
@@ -128,7 +302,7 @@ const heroSupport =
     <div class="title-grid">
       {
         shipped[locale].map((item) => (
-          <article class="card">
+          <article class="card reveal">
             <p class="kicker">{item.meta}</p>
             <h3>{'href' in item && item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
             <p>{item.detail}</p>
@@ -141,7 +315,7 @@ const heroSupport =
 
 <section class="band" id="talks">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
         <p class="kicker">{copy.talks}</p>
         <h2>{copy.speakingTeaching}</h2>
@@ -150,7 +324,7 @@ const heroSupport =
     <div class="talk-grid">
       {
         talks[locale].map((talk) => (
-          <article class="card">
+          <article class="card reveal">
             <p class="kicker">{talk.kicker}</p>
             <h3>{talk.title}</h3>
             <p>{talk.body}</p>
@@ -163,10 +337,10 @@ const heroSupport =
         ))
       }
     </div>
-    <div class="press-grid" style="margin-top:1.2rem">
+    <div class="press-grid">
       {
         press[locale].map((item) => (
-          <article class="card">
+          <article class="card reveal">
             <p class="kicker">{item.outlet}</p>
             <h3><a href={item.href}>{item.title}</a></h3>
             <p>{item.note}</p>
@@ -174,10 +348,10 @@ const heroSupport =
         ))
       }
     </div>
-    <div class="title-grid" style="margin-top:1.2rem">
+    <div class="title-grid">
       {
         awards[locale].map((award) => (
-          <article class="card">
+          <article class="card reveal">
             <p class="kicker">The Rookies</p>
             <h3>{award.title}</h3>
             <p>{award.meta}</p>
@@ -188,15 +362,15 @@ const heroSupport =
   </div>
 </section>
 
-<section class="band band-light" id="pipeline">
+<section class="band band--raised" id="pipeline">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
         <p class="kicker">{copy.pipeline}</p>
         <h2>{copy.technicalPipeline}</h2>
       </div>
     </div>
-    <table class="pipeline-table">
+    <table class="pipeline-table reveal">
       <tbody>
         {
           pipeline[locale].map((row) => (
@@ -208,13 +382,13 @@ const heroSupport =
         }
       </tbody>
     </table>
-    <div class="section-head" style="margin-top:2.2rem">
+    <div class="section-head reveal" style="margin-top:3rem">
       <h2>{copy.openSource}</h2>
     </div>
     <div class="addon-grid">
       {
         addons.map((addon) => (
-          <article class="card">
+          <article class="card reveal">
             <h3><a href={addon.href}>{addon.name}</a></h3>
             <p>{locale === 'en' ? addon.en : addon.zh}</p>
           </article>
@@ -224,33 +398,18 @@ const heroSupport =
   </div>
 </section>
 
-<section class="band" id="resume">
-  <div class="wrap contact-panel">
-    <p class="kicker">{copy.resume}</p>
-    <h2>{copy.ctaResume}</h2>
-    <p class="muted">
-      {
-        locale === 'en'
-          ? 'Verified work history, launched titles, publications, awards, and technical skills.'
-          : '包含经核实的工作经历、已上线项目、出版物、奖项与技术技能。'
-      }
-    </p>
+<section class="band contact" id="contact">
+  <div class="wrap contact-panel reveal">
+    <p class="kicker">{copy.contact}</p>
+    <h2>{copy.email}</h2>
+    <a class="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <p class="muted">{copy.availability}</p>
     <div class="cta-row">
       <a class="btn btn--solid" href={withBase(SITE.cv)}>{copy.downloadCv}</a>
       <a class="btn btn--ghost" href={SITE.linkedin}>{copy.linkedin}</a>
     </div>
-  </div>
-</section>
-
-<section class="band band-light" id="contact">
-  <div class="wrap contact-panel">
-    <p class="kicker">{copy.contact}</p>
-    <h2>{copy.email}</h2>
-    <a class="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-    <p>{copy.availability}</p>
     <div class="link-row">
       <a href={SITE.artstation}>ArtStation</a>
-      <a href={SITE.linkedin}>{copy.linkedin}</a>
       <a href={SITE.github}>{copy.github}</a>
       <a href={SITE.youtube}>{copy.youtube}</a>
       <a href={SITE.rookies}>{copy.rookies}</a>
@@ -277,20 +436,59 @@ const heroSupport =
       });
     });
 
-    const target = document.querySelector('[data-decode]');
-    if (!(target instanceof HTMLElement) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const finalText = target.textContent || '';
-    const glyphs = 'BETA3DART/#';
-    let frame = 0;
-    const tick = () => {
-      frame += 1;
-      target.textContent = finalText
-        .split('')
-        .map((char, index) => (index < frame / 2 ? char : glyphs[Math.floor(Math.random() * glyphs.length)]))
-        .join('');
-      if (frame / 2 < finalText.length) requestAnimationFrame(tick);
-      else target.textContent = finalText;
-    };
-    requestAnimationFrame(tick);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroVideo = document.querySelector('[data-hero-video]');
+    if (heroVideo instanceof HTMLVideoElement) {
+      if (reduce) {
+        heroVideo.removeAttribute('autoplay');
+        heroVideo.pause();
+      } else {
+        heroVideo.play().catch(() => {});
+      }
+    }
+
+    const loops = Array.from(document.querySelectorAll('[data-loop-video]')).filter((v) => v instanceof HTMLVideoElement);
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const v = entry.target;
+            if (!(v instanceof HTMLVideoElement)) return;
+            if (entry.isIntersecting && !reduce) {
+              v.preload = 'auto';
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
+      loops.forEach((v) => videoObserver.observe(v));
+
+      const reveals = Array.from(document.querySelectorAll('.reveal'));
+      if (reduce) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        document.documentElement.classList.add('js-reveal');
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        reveals.forEach((el) => revealObserver.observe(el));
+      }
+    } else {
+      reveals_fallback();
+    }
+    function reveals_fallback() {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    }
   })();
 </script>

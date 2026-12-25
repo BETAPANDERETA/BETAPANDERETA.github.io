@@ -21,8 +21,8 @@ export const titles = {
 } as const;
 
 export const descriptions = {
-  en: '3D Environment, Prop, and Helmet Artist for AAA games. Tactical hard-surface helmets plus hybrid modular pipelines in Unreal Engine 5, Blender, Plasticity, and Substance. Studio credits include TiMi / Tencent, Streamline Studios, Gamecan, Dekogon, and Globant.',
-  zh: '面向 3A 游戏的三维场景、道具与头盔美术。擅长战术硬表面头盔，以及 Unreal Engine 5、Blender、Plasticity 与 Substance 的模块化流程。曾参与 TiMi / 腾讯、Streamline Studios、Gamecan、Dekogon 与 Globant 等项目。',
+  en: '3D Environment & Prop Artist for AAA games. Modular environments, hard-surface props, and real-time scenes in Unreal Engine 5, Blender, Plasticity, and Substance. Studio credits include TiMi / Tencent, Streamline Studios, Gamecan, Dekogon, and Globant.',
+  zh: '面向 3A 游戏的三维场景与道具美术。擅长模块化场景、硬表面道具与实时画面，使用 Unreal Engine 5、Blender、Plasticity 与 Substance。曾参与 TiMi / 腾讯、Streamline Studios、Gamecan、Dekogon 与 Globant 等项目。',
 } as const;
 
 export function pageTitle(locale: Locale, page?: string): string {
