@@ -21,8 +21,8 @@ export const titles = {
 } as const;
 
 export const descriptions = {
-  en: '3D Environment & Prop Artist for AAA games. Modular environments, hard-surface props, and real-time scenes in Unreal Engine 5, Blender, Plasticity, and Substance. Studio credits include TiMi / Tencent, Streamline Studios, Gamecan, Dekogon, and Globant.',
-  zh: '面向 3A 游戏的三维场景与道具美术。擅长模块化场景、硬表面道具与实时画面，使用 Unreal Engine 5、Blender、Plasticity 与 Substance。曾参与 TiMi / 腾讯、Streamline Studios、Gamecan、Dekogon 与 Globant 等项目。',
+  en: '3D Environment & Prop Artist for AAA games. Modular environments, hard-surface props, and real-time scenes in Unreal Engine 5, Blender, Plasticity, and Substance. Production credits include Streamline Studios, Gamecan, Globant (contractor for TiMi / Tencent), and Dekogon.',
+  zh: '面向 3A 游戏的三维场景与道具美术。擅长模块化场景、硬表面道具与实时画面，使用 Unreal Engine 5、Blender、Plasticity 与 Substance。曾任职或外包合作于 Streamline Studios、Gamecan、Globant（TiMi / 腾讯外包项目）及 Dekogon 等团队。',
 } as const;
 
 export function pageTitle(locale: Locale, page?: string): string {
@@ -70,7 +70,7 @@ export const experience = {
       location: 'Buenos Aires, Argentina',
       dates: 'Jul 2022 – Feb 2023',
       points: [
-        'Delivered set dressing and prop assets for TiMi (Tencent) and Virgin Games.',
+        'Delivered set dressing and prop assets as an external contractor for TiMi (Tencent) and Virgin Games.',
         'Helped integrate Blender into the studio pipeline, using sculpting tools to prototype and finish high-poly concepts and environments.',
       ],
     },
@@ -131,7 +131,7 @@ export const experience = {
       location: '阿根廷 · 布宜诺斯艾利斯',
       dates: '2022.07 – 2023.02',
       points: [
-        '为 TiMi（腾讯）与 Virgin Games 交付场景布置与道具资产。',
+        '作为外包美术师，为 TiMi（腾讯）与 Virgin Games 交付场景布置与道具资产。',
         '协助将 Blender 接入工作室既有流程，用雕刻模块完成高模概念与场景原型。',
       ],
     },

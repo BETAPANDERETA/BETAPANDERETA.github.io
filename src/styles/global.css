@@ -776,7 +776,7 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
   .section-head { align-items: start; flex-direction: column; }
   .hero__vignette {
     background:
-      linear-gradient(180deg, rgba(9, 10, 13, 0.72) 0%, rgba(9, 10, 13, 0.35) 28%, rgba(9, 10, 13, 0.72) 60%, rgba(9, 10, 13, 0.97) 100%);
+      linear-gradient(180deg, rgba(9, 10, 13, 0.78) 0%, rgba(9, 10, 13, 0.52) 26%, rgba(9, 10, 13, 0.68) 52%, rgba(9, 10, 13, 0.9) 78%, rgba(9, 10, 13, 0.97) 100%);
   }
   .hero__scroll { left: auto; right: calc(var(--gutter) + 0.2rem); transform: none; }
   .brand__name { font-size: 0.7rem; }
