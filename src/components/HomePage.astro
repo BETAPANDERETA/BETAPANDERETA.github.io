@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import type { Locale } from '../i18n';
 import { localeHref, ui } from '../i18n';
-import { SITE, addons, awards, experience, pipeline, press, shipped, talks } from '../lib/site';
+import { SITE, awards, experience, press, shipped, studioLogos, talks, toolLogos } from '../lib/site';
 import { withBase } from '../lib/urls';
 import ArtworkFrame from './ArtworkFrame.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -22,11 +22,11 @@ const sector = bySlug('sector-00-hangar');
 const t =
   locale === 'en'
     ? {
-        eyebrow: '3D Environment & Prop Artist · Bogotá, Colombia',
-        role: '3D Environment & Prop Artist',
-        lead: 'Five-plus years in AAA and AA game production, building modular environments, hard-surface props, and real-time scenes in Unreal Engine 5 and Blender, plus custom Blender Python tools.',
-        support:
-          'Production credits include Streamline Studios / PICO VR, Gamecan, Globant (contractor for TiMi / Tencent), Dekogon, Magic Media, and Wingfox Guangzhou. Open to remote, contract, and relocation opportunities with AAA teams in the United States, China, and worldwide.',
+        eyebrow: '3D Artist',
+        role: '3D Artist',
+        roleSub: 'Specialized in video games & beyond-games experiences',
+        lead: "5+ years crafting game-ready assets for studios like Magic Media, Dekogon, Gamecan, and Streamline Studios. I've shipped work with teams across Asia, Europe, and the Americas.",
+        support: '',
         scroll: 'Scroll down',
         highlightsKicker: 'Highlights',
         highlightsTitle: 'Motion & environment studies',
@@ -64,22 +64,16 @@ const t =
         aboutKicker: 'About',
         aboutTitle: 'Environments, props, and the tools behind them',
         aboutBody: [
-          'I am Leonardo Betancur Díaz (BETA), a 3D Environment & Prop Artist based in Bogotá, Colombia, with more than five years of experience in AAA and AA game production.',
-          'My work focuses on modular sci-fi and realistic environments, hard-surface props, and real-time lighting in Unreal Engine, supported by custom Blender Python add-ons that speed up scattering and wireframe breakdowns.',
-        ],
-        aboutStats: [
-          { v: '5+', l: copy.yearsStat },
-          { v: '19', l: copy.projectsStat },
-          { v: 'Gamecan · Globant', l: copy.studiosStat },
-          { v: 'UE5 · Blender', l: 'Core pipeline' },
+          "I'm a 3D artist with over four years of experience, specializing in prop and environment art for video games. I've worked with major outsourcing studios like Magic Media, Dekogon, Gamecan, Streamline Studios, Whimsy Games, and Globant, contributing to a range of high-profile projects.",
+          "Throughout my career, I've collaborated with teams across Southeast Asia (Malaysia, Indonesia), Eastern Europe (Estonia, Ukraine), and North America (U.S., Mexico), gaining a global perspective and refining my ability to deliver optimized, high-quality assets under diverse production pipelines.",
         ],
       }
     : {
-        eyebrow: '三维场景与道具美术 · 哥伦比亚 · 波哥大',
-        role: '三维场景与道具美术',
-        lead: '五年以上 3A / 2A 游戏制作经验，使用 Unreal Engine 5 与 Blender 打造模块化场景、硬表面道具与实时画面，并开发自制 Blender Python 工具。',
-        support:
-          '参与过 Streamline Studios / PICO VR、Gamecan、Globant（TiMi / 腾讯外包合作）、Dekogon、Magic Media 与广州 Wingfox 等项目。可远程、合约合作，也可考虑加入美国、中国及其他地区的 3A 团队。',
+        eyebrow: '三维美术',
+        role: '三维美术',
+        roleSub: '专注游戏及延展体验（beyond-games）',
+        lead: '五年以上为游戏制作可进引擎资产的经验，曾与 Magic Media、Dekogon、Gamecan、Streamline Studios 等工作室合作，并与亚洲、欧洲及美洲的团队交付项目。',
+        support: '',
         scroll: '向下滚动',
         highlightsKicker: '精选',
         highlightsTitle: '动态与场景研究',
@@ -117,14 +111,8 @@ const t =
         aboutKicker: '关于',
         aboutTitle: '场景、道具，以及背后的工具',
         aboutBody: [
-          '我是 Leonardo Betancur Díaz（BETA），一名常驻哥伦比亚波哥大的三维场景与道具美术，拥有五年以上 3A 与 2A 游戏制作经验。',
-          '我的作品聚焦模块化科幻与写实场景、硬表面道具以及 Unreal Engine 实时灯光，并结合自制 Blender Python 插件提升散布与线框分解的效率。',
-        ],
-        aboutStats: [
-          { v: '5+', l: copy.yearsStat },
-          { v: '19', l: copy.projectsStat },
-          { v: 'Gamecan · Globant', l: copy.studiosStat },
-          { v: 'UE5 · Blender', l: '核心流程' },
+          '我是一名拥有四年以上经验的三维美术，专注于游戏道具与场景美术。曾与 Magic Media、Dekogon、Gamecan、Streamline Studios、Whimsy Games 与 Globant 等大型外包工作室合作，参与多个高知名度项目。',
+          '在职业生涯中，我与东南亚（马来西亚、印度尼西亚）、东欧（爱沙尼亚、乌克兰）及北美（美国、墨西哥）的团队协作，建立了全球化视野，并在不同制作流程下不断提升交付优化、高质量资产的能力。',
         ],
       };
 ---
@@ -154,19 +142,41 @@ const t =
       <span>Betancur Díaz</span>
     </h1>
     <p class="hero__role">{t.role}</p>
+    <p class="hero__role-sub">{t.roleSub}</p>
     <p class="hero__lead">{t.lead}</p>
-    <p class="hero__support">{t.support}</p>
     <div class="cta-row">
       <a class="btn btn--solid" href="#work">{copy.ctaWork}</a>
-      <a class="btn btn--ghost" href={SITE.artstation}>{copy.ctaArtStation}</a>
+      <a class="btn btn--ghost" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn--ghost" href={SITE.artstation} target="_blank" rel="noopener">ArtStation</a>
     </div>
   </div>
 
-  <a class="hero__scroll" href="#highlights">
+  <a class="hero__scroll" href="#stack">
     <span>{t.scroll}</span>
     <span class="hero__scroll-line" aria-hidden="true"></span>
   </a>
-  <p class="hero__corner" aria-hidden="true">BETA / {SITE.handle} · SECTOR 01</p>
+</section>
+
+<section class="band logos-band" id="stack">
+  <div class="wrap logo-wall reveal">
+    <p class="logo-wall__label kicker">{copy.studiosLabel}</p>
+    <div class="marquee" aria-label={copy.studiosLabel}>
+      <div class="marquee__track">
+        {[...studioLogos, ...studioLogos].map((logo) => (
+          <img class="marquee__logo" src={withBase(logo.src)} alt={logo.name} title={logo.name} loading="lazy" width="120" height="48" />
+        ))}
+      </div>
+    </div>
+
+    <p class="logo-wall__label kicker">{copy.toolsLabel}</p>
+    <div class="marquee marquee--reverse" aria-label={copy.toolsLabel}>
+      <div class="marquee__track">
+        {[...toolLogos, ...toolLogos].map((logo) => (
+          <img class="marquee__logo" src={withBase(logo.src)} alt={logo.name} title={logo.name} loading="lazy" width="120" height="48" />
+        ))}
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="band highlights" id="highlights">
@@ -235,32 +245,17 @@ const t =
   </div>
 </section>
 
-<section class="band about" id="about">
-  <div class="wrap about__grid">
-    <div class="reveal">
-      <p class="kicker">{t.aboutKicker}</p>
-      <h2>{t.aboutTitle}</h2>
-    </div>
-    <div class="reveal about__text">
-      {t.aboutBody.map((p) => <p>{p}</p>)}
-      <div class="cta-row">
-        <a class="btn btn--ghost" href="#experience">{copy.experience}</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap stats reveal">
-    {t.aboutStats.map((s) => (
-      <div class="stat"><div class="stat__value">{s.v}</div><div class="stat__label">{s.l}</div></div>
-    ))}
-  </div>
-</section>
-
 <section class="band" id="experience">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
         <p class="kicker">{copy.experience}</p>
         <h2>{copy.studioExperience}</h2>
+      </div>
+      <div class="years-stat">
+        <span class="years-stat__num" data-count-to="5">0</span>
+        <span class="years-stat__plus">+</span>
+        <span class="years-stat__label">{copy.yearsStat}</span>
       </div>
     </div>
     <div class="timeline">
@@ -393,42 +388,6 @@ const t =
   </div>
 </section>
 
-<section class="band band--raised" id="pipeline">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <p class="kicker">{copy.pipeline}</p>
-        <h2>{copy.technicalPipeline}</h2>
-      </div>
-    </div>
-    <table class="pipeline-table reveal">
-      <tbody>
-        {
-          pipeline[locale].map((row) => (
-            <tr>
-              <th>{row.group}</th>
-              <td>{row.items}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-    <div class="section-head reveal" style="margin-top:3rem">
-      <h2>{copy.openSource}</h2>
-    </div>
-    <div class="addon-grid">
-      {
-        addons.map((addon) => (
-          <article class="card reveal">
-            <h3><a href={addon.href}>{addon.name}</a></h3>
-            <p>{locale === 'en' ? addon.en : addon.zh}</p>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
 <section class="band contact" id="contact">
   <div class="wrap contact-panel reveal">
     <p class="kicker">{copy.contact}</p>
@@ -442,7 +401,6 @@ const t =
       <a href={SITE.github}>{copy.github}</a>
       <a href={SITE.youtube}>{copy.youtube}</a>
       <a href={SITE.rookies}>{copy.rookies}</a>
-      <a href={SITE.talent}>{copy.talent}</a>
     </div>
   </div>
 </section>
@@ -519,5 +477,37 @@ const t =
     function reveals_fallback() {
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
     }
+
+    const counters = Array.from(document.querySelectorAll('[data-count-to]')).filter((el) => el instanceof HTMLElement);
+    counters.forEach((counter) => {
+      const target = parseInt(counter.getAttribute('data-count-to') || '0', 10);
+      if (reduce || !('IntersectionObserver' in window)) {
+        counter.textContent = String(target);
+        return;
+      }
+      const run = () => {
+        const duration = 1200;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          counter.textContent = String(Math.round(eased * target));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              run();
+              countObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.6 },
+      );
+      countObserver.observe(counter);
+    });
   })();
 </script>

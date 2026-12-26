@@ -10,10 +10,9 @@ interface Props {
 
 const { locale, route } = Astro.props;
 const copy = ui[locale];
-const aboutLabel = locale === 'en' ? 'About' : '关于';
 const items = [
   { href: localeHref(locale, '/#work'), label: copy.work },
-  { href: localeHref(locale, '/#about'), label: aboutLabel },
+  { href: localeHref(locale, '/#experience'), label: copy.experience },
   { href: localeHref(locale, '/#talks'), label: copy.talks },
 ];
 ---
@@ -22,8 +21,6 @@ const items = [
   <div class="site-header__bar">
     <a class="brand" href={localeHref(locale)}>
       <span class="brand__mark">{SITE.mark}</span>
-      <span class="brand__sep" aria-hidden="true">·</span>
-      <span class="brand__name">Leonardo Betancur</span>
     </a>
     <nav class="nav-desktop" aria-label={copy.nav}>
       {items.map((item) => <a href={item.href}>{item.label}</a>)}
