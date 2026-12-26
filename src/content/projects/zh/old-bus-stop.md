@@ -4,7 +4,9 @@ summary: 为 Dekogon 委托制作的游戏就绪场景道具，并已在 Fab 上
 slug: old-bus-stop
 locale: zh
 categories: [props]
-image: /images/projects/old-bus-stop.jpg
+image: /images/projects/old-bus-stop.jpg
+cover: /projects/old-bus-stop/cover.webp
+thumb: /projects/old-bus-stop/thumb.webp
 imageAlt: 为 Dekogon 制作的旧公交站游戏资产
 engine: 实时引擎 / Fab
 polycount: 游戏就绪道具

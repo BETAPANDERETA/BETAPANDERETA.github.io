@@ -4,7 +4,9 @@ summary: 俄式 LHZ 头盔目前处于高模阶段，硬表面在 Blender 完成
 slug: lhz-helmet
 locale: zh
 categories: [props]
-image: /images/projects/lhz-helmet.jpg
+image: /images/projects/lhz-helmet.jpg
+cover: /projects/lhz-helmet/cover.jpg
+thumb: /projects/lhz-helmet/thumb.webp
 imageAlt: LHZ 头盔高模进行中
 engine: 高模 Lookdev
 polycount: 高模进行中

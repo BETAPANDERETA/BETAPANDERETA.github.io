@@ -4,7 +4,9 @@ summary: Large-scale UE4 hangar environment for a short film collaboration, mode
 slug: sector-00-hangar
 locale: en
 categories: [environments]
-image: /images/projects/sector-00-hangar.jpg
+image: /images/projects/sector-00-hangar.jpg
+cover: /projects/sector-00-hangar/cover.jpg
+thumb: /projects/sector-00-hangar/thumb.webp
 imageAlt: SECTOR 00 mining space station hangar environment
 engine: Unreal Engine 4
 polycount: Modular hangar kit

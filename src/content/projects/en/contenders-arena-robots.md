@@ -4,7 +4,9 @@ summary: Studio sci-fi robot assets for Gamecan’s Contenders Arena, covering h
 slug: contenders-arena-robots
 locale: en
 categories: [props]
-image: /images/projects/contenders-arena-robots.jpg
+image: /images/projects/contenders-arena-robots.jpg
+cover: /projects/contenders-arena-robots/cover.webp
+thumb: /projects/contenders-arena-robots/thumb.webp
 imageAlt: Contenders Arena robot assets for Gamecan
 engine: Unreal Engine
 polycount: Game-ready studio assets

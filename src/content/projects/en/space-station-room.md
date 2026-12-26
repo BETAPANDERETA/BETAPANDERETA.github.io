@@ -4,7 +4,9 @@ summary: UE5 sci-fi rest-room environment built with trimsheets, decals, and pro
 slug: space-station-room
 locale: en
 categories: [environments]
-image: /images/projects/space-station-room.jpg
+image: /images/projects/space-station-room.jpg
+cover: /projects/space-station-room/cover.webp
+thumb: /projects/space-station-room/thumb.webp
 imageAlt: Space station rest room environment in Unreal Engine 5
 engine: Unreal Engine 5
 polycount: Modular environment kit

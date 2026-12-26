@@ -4,7 +4,9 @@ summary: Game-ready Chiva truck created during Streamline Studios Colombia, base
 slug: colombian-truck
 locale: en
 categories: [props]
-image: /images/projects/colombian-truck.jpg
+image: /images/projects/colombian-truck.jpg
+cover: /projects/colombian-truck/cover.webp
+thumb: /projects/colombian-truck/thumb.webp
 imageAlt: Traditional Colombian Chiva truck game-ready asset
 engine: Unreal Engine
 polycount: Game-ready vehicle

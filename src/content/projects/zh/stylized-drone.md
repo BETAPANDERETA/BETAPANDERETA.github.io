@@ -4,7 +4,9 @@ summary: 为 Undeads 制作的风格化硬表面无人机，低于 2 万三角�
 slug: stylized-drone
 locale: zh
 categories: [props]
-image: /images/projects/stylized-drone.jpg
+image: /images/projects/stylized-drone.jpg
+cover: /projects/stylized-drone/cover.jpg
+thumb: /projects/stylized-drone/thumb.webp
 imageAlt: Undeads 风格化无人机资产
 engine: Unity
 polycount: 低于 2 万三角面

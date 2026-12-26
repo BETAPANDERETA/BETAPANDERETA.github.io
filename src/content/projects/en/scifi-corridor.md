@@ -4,7 +4,9 @@ summary: Trimsheet and decal corridor study inspired by Star Citizen workflows, 
 slug: scifi-corridor
 locale: en
 categories: [environments]
-image: /images/projects/scifi-corridor.jpg
+image: /images/projects/scifi-corridor.jpg
+cover: /projects/scifi-corridor/cover.jpg
+thumb: /projects/scifi-corridor/thumb.webp
 imageAlt: Sci-fi corridor Unreal Engine 4 environment
 engine: Unreal Engine 4
 polycount: Modular corridor kit

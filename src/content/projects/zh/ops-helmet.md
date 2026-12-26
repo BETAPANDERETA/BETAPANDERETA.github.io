@@ -4,7 +4,9 @@ summary: 完整自制的 DayZ 作战头盔，两套贴图，约 2.4 万多边形
 slug: ops-helmet
 locale: zh
 categories: [props]
-image: /images/projects/ops-helmet.jpg
+image: /images/projects/ops-helmet.jpg
+cover: /projects/ops-helmet/cover.jpg
+thumb: /projects/ops-helmet/thumb.webp
 imageAlt: 面向 DayZ 的 OPS 作战头盔
 engine: DayZ
 polycount: 约 2.4 万多边形

@@ -4,7 +4,9 @@ summary: 面向 DayZ 的游戏就绪 Airframe 作战头盔，两套贴图，约 
 slug: airframe-helmet
 locale: zh
 categories: [props]
-image: /images/projects/airframe-helmet.jpg
+image: /images/projects/airframe-helmet.jpg
+cover: /projects/airframe-helmet/cover.jpg
+thumb: /projects/airframe-helmet/thumb.webp
 imageAlt: 面向 DayZ 的 Airframe 作战头盔
 engine: DayZ
 polycount: 约 2.4 万多边形

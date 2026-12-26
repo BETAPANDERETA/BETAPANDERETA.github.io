@@ -4,7 +4,9 @@ summary: 使用 Trimsheet、贴花与 Unreal 程序材质制作表面变化的�
 slug: abandoned-lab
 locale: zh
 categories: [environments]
-image: /images/projects/abandoned-lab.jpg
+image: /images/projects/abandoned-lab.jpg
+cover: /projects/abandoned-lab/cover.jpg
+thumb: /projects/abandoned-lab/thumb.webp
 imageAlt: 废弃实验室医疗设施 Unreal Engine 4 场景
 engine: Unreal Engine 4
 polycount: 模块化设施套件

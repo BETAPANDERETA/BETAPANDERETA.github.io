@@ -4,7 +4,9 @@ summary: Game-ready hard-surface helmet for DayZ with a 41k-triangle mesh and th
 slug: russian-marlit-helmet
 locale: en
 categories: [props]
-image: /images/projects/russian-marlit-helmet.jpg
+image: /images/projects/russian-marlit-helmet.jpg
+cover: /projects/russian-marlit-helmet/cover.jpg
+thumb: /projects/russian-marlit-helmet/thumb.webp
 imageAlt: Russian Marlit helmet game-ready asset for DayZ
 engine: Unreal Engine
 polycount: 41k tris

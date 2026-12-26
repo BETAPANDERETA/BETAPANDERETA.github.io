@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n';
 import { localeHref } from '../i18n';
+import { withBase } from '../lib/urls';
+import { toolLogos } from '../lib/site';
 import ArtworkFrame from './ArtworkFrame.astro';
 
 interface Props {
@@ -11,30 +13,43 @@ interface Props {
 
 const { locale, project } = Astro.props;
 const data = project.data;
-const index = String(data.order).padStart(2, '0');
-const categoryLabel = {
-  en: { environments: 'Environment', props: 'Prop' },
-  zh: { environments: '场景', props: '道具' },
-} as const;
-const category = data.categories[0];
+const thumbSrc = data.thumb ?? data.cover ?? data.image;
+
+// Map each tool logo to the words that identify it in a project's `software` field.
+const toolMatch: Record<string, string[]> = {
+  Blender: ['blender'],
+  Plasticity: ['plasticity'],
+  ZBrush: ['zbrush'],
+  'Marvelous Designer': ['marvelous'],
+  RizomUV: ['rizom'],
+  'Substance 3D Painter': ['substance 3d painter', 'substance painter'],
+  'Substance 3D Designer': ['substance 3d designer', 'substance designer'],
+  'Marmoset Toolbag': ['marmoset'],
+  'Unreal Engine': ['unreal'],
+};
+const software = (data.software ?? '').toLowerCase();
+const toolIcons = toolLogos.filter((logo) =>
+  (toolMatch[logo.name] ?? []).some((kw) => software.includes(kw)),
+);
 ---
 
 <a
   class="project-card reveal"
   href={localeHref(locale, `/work/${data.slug}`)}
   data-categories={data.categories.join(' ')}
+  style={`--card-delay: ${(data.order % 5) * 60}ms`}
 >
   <div class="project-card__media">
-    <ArtworkFrame src={data.image} alt={data.imageAlt} />
-    <span class="project-card__index mono" aria-hidden="true">{index}</span>
-  </div>
-  <div class="project-card__body">
-    <p class="kicker">
-      <span class="project-card__num">{index}</span>
-      <span>{categoryLabel[locale][category]}</span>
-      <span class="project-card__year">{data.yearClient}</span>
-    </p>
-    <h3>{data.title}</h3>
-    <p class="muted project-card__summary">{data.summary}</p>
+    <ArtworkFrame src={withBase(thumbSrc)} alt={data.imageAlt} />
+    <div class="project-card__overlay">
+      {toolIcons.length > 0 && (
+        <div class="project-card__tools">
+          {toolIcons.map((tool) => (
+            <img src={withBase(tool.src)} alt={tool.name} title={tool.name} width="20" height="20" loading="lazy" />
+          ))}
+        </div>
+      )}
+      <h3 class="project-card__title">{data.title}</h3>
+    </div>
   </div>
 </a>

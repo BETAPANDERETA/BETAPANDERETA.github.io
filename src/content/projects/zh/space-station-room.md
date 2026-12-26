@@ -4,7 +4,9 @@ summary: 基于 Trimsheet、贴花与程序材质的 UE5 科幻休息舱场景�
 slug: space-station-room
 locale: zh
 categories: [environments]
-image: /images/projects/space-station-room.jpg
+image: /images/projects/space-station-room.jpg
+cover: /projects/space-station-room/cover.webp
+thumb: /projects/space-station-room/thumb.webp
 imageAlt: Unreal Engine 5 空间站休息舱场景
 engine: Unreal Engine 5
 polycount: 模块化场景套件

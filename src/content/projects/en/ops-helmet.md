@@ -4,7 +4,9 @@ summary: End-to-end DayZ combat helmet with two texture sets and about 24k polyg
 slug: ops-helmet
 locale: en
 categories: [props]
-image: /images/projects/ops-helmet.jpg
+image: /images/projects/ops-helmet.jpg
+cover: /projects/ops-helmet/cover.jpg
+thumb: /projects/ops-helmet/thumb.webp
 imageAlt: OPS combat helmet for DayZ
 engine: DayZ
 polycount: ~24k polys

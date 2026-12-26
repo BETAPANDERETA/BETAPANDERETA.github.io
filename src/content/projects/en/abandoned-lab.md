@@ -4,7 +4,9 @@ summary: Sci-fi medical facility environment using trimsheets, decals, and a pro
 slug: abandoned-lab
 locale: en
 categories: [environments]
-image: /images/projects/abandoned-lab.jpg
+image: /images/projects/abandoned-lab.jpg
+cover: /projects/abandoned-lab/cover.jpg
+thumb: /projects/abandoned-lab/thumb.webp
 imageAlt: Abandoned lab medical facility Unreal Engine 4 environment
 engine: Unreal Engine 4
 polycount: Modular facility kit

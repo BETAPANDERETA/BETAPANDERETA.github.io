@@ -4,7 +4,9 @@ summary: Spanish Armed Forces COBAT helmet for the FFAA ARMA Reforger community,
 slug: cobat-helmet
 locale: en
 categories: [props]
-image: /images/projects/cobat-helmet.jpg
+image: /images/projects/cobat-helmet.jpg
+cover: /projects/cobat-helmet/cover.jpg
+thumb: /projects/cobat-helmet/thumb.webp
 imageAlt: COBAT helmet for ARMA Reforger FFAA
 engine: ARMA Reforger / ARMA 3
 polycount: ~23k tris

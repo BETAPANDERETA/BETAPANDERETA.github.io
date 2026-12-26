@@ -4,7 +4,9 @@ summary: Game-ready Airframe combat helmet for DayZ with two texture sets and ab
 slug: airframe-helmet
 locale: en
 categories: [props]
-image: /images/projects/airframe-helmet.jpg
+image: /images/projects/airframe-helmet.jpg
+cover: /projects/airframe-helmet/cover.jpg
+thumb: /projects/airframe-helmet/thumb.webp
 imageAlt: Airframe combat helmet for DayZ
 engine: DayZ
 polycount: ~24k polys

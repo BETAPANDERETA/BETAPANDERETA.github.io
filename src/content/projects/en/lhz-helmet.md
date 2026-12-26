@@ -4,7 +4,9 @@ summary: Russian LHZ helmet currently in high-poly, with hard-surface parts in B
 slug: lhz-helmet
 locale: en
 categories: [props]
-image: /images/projects/lhz-helmet.jpg
+image: /images/projects/lhz-helmet.jpg
+cover: /projects/lhz-helmet/cover.jpg
+thumb: /projects/lhz-helmet/thumb.webp
 imageAlt: LHZ helmet high-poly work in progress
 engine: High-poly lookdev
 polycount: High-poly WIP

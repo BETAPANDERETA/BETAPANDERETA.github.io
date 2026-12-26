@@ -4,7 +4,9 @@ summary: 为 Gamecan《Contenders Arena》制作的工作室科幻机器人资�
 slug: contenders-arena-robots
 locale: zh
 categories: [props]
-image: /images/projects/contenders-arena-robots.jpg
+image: /images/projects/contenders-arena-robots.jpg
+cover: /projects/contenders-arena-robots/cover.webp
+thumb: /projects/contenders-arena-robots/thumb.webp
 imageAlt: Gamecan Contenders Arena 机器人资产
 engine: Unreal Engine
 polycount: 工作室游戏就绪资产

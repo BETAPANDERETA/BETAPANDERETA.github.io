@@ -4,7 +4,9 @@ summary: 参考《星际公民》流程的 Trimsheet 与贴花走廊研究，并
 slug: scifi-corridor
 locale: zh
 categories: [environments]
-image: /images/projects/scifi-corridor.jpg
+image: /images/projects/scifi-corridor.jpg
+cover: /projects/scifi-corridor/cover.jpg
+thumb: /projects/scifi-corridor/thumb.webp
 imageAlt: 科幻走廊 Unreal Engine 4 场景
 engine: Unreal Engine 4
 polycount: 模块化走廊套件

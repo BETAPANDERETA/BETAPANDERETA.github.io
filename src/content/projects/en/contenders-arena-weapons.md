@@ -4,7 +4,9 @@ summary: Weapon concept and axe variant for Contenders Arena, matched to the ori
 slug: contenders-arena-weapons
 locale: en
 categories: [props]
-image: /images/projects/contenders-arena-weapons.jpg
+image: /images/projects/contenders-arena-weapons.jpg
+cover: /projects/contenders-arena-weapons/cover.webp
+thumb: /projects/contenders-arena-weapons/thumb.webp
 imageAlt: Contenders Arena weapon assets for Gamecan
 engine: Unreal Engine
 polycount: Game-ready studio assets

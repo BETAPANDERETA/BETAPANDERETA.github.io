@@ -401,6 +401,43 @@ export const pipeline = {
   ],
 } as const;
 
+// Visual cards for the Experience section, newest first.
+// `image` is a photo (shown grayscale -> color on hover); when absent the studio
+// `logo` is shown centered instead. `slug` points at its /experience/<slug> page.
+export const experienceCards = [
+  {
+    slug: 'freelance', role: '3D Artist', studio: 'Freelance & Outsourcer',
+    location: 'Bogotá, Colombia', dates: 'Feb 2025 – Present',
+    image: '/images/work/freelance.webp',
+    logos: ['/images/logos/studios/dekogon.svg', '/images/logos/studios/magicmedia.svg', '/images/logos/studios/whimsygames.svg'],
+    summary: 'Optimized tactical gear for DayZ and ARMA Reforger, plus props and environments for Dekogon, Magic Media, Whimsy Games, and Orbifold.',
+  },
+  {
+    slug: 'gamecan', role: 'Experienced 3D Artist', studio: 'Gamecan',
+    location: 'Pärnu, Estonia', dates: 'Nov 2023 – Nov 2024',
+    image: '/images/work/gamecan.webp', logo: '/images/logos/studios/gamecan.svg',
+    summary: 'Modular sci-fi assets for Contenders Arena and Oh, Hel No!, and a hybrid Plasticity + Blender hard-surface workflow for the studio.',
+  },
+  {
+    slug: 'streamline', role: 'Senior 3D Artist', studio: 'Streamline Studios',
+    location: 'Bogotá, Colombia', dates: 'Feb 2023 – Nov 2023',
+    image: '/images/work/streamline.webp', logo: '/images/logos/studios/streamline.svg',
+    summary: 'Led the Colombian prop art team on game-ready assets and optimized 3D work for PICO VR and Beyond Games.',
+  },
+  {
+    slug: 'globant', role: 'Mid 3D Artist', studio: 'Globant Artworks Hub',
+    location: 'Buenos Aires, Argentina', dates: 'Jul 2022 – Feb 2023',
+    image: '/images/work/globant.webp', logo: '/images/logos/studios/globant.svg',
+    summary: 'Set dressing and prop assets as a contractor for TiMi (Tencent) and Virgin Games, helping bring Blender into the studio pipeline.',
+  },
+  {
+    slug: 'wingfox', role: 'Course Author & 3D Art Instructor', studio: 'Wingfox',
+    location: 'Guangzhou, China', dates: 'Feb 2022 – May 2022',
+    image: '/images/work/wingfox.webp', logo: '/images/logos/studios/wingfox.svg',
+    summary: 'Authored and taught a 39-hour sci-fi environment course covering decal and trimsheet workflows.',
+  },
+] as const;
+
 export const studioLogos = [
   { name: 'Streamline Studios', src: '/images/logos/studios/streamline.svg' },
   { name: 'Gamecan', src: '/images/logos/studios/gamecan.svg' },

@@ -4,7 +4,9 @@ summary: 与短片合作完成的大型 UE4 机库场景，模型在 Blender 制
 slug: sector-00-hangar
 locale: zh
 categories: [environments]
-image: /images/projects/sector-00-hangar.jpg
+image: /images/projects/sector-00-hangar.jpg
+cover: /projects/sector-00-hangar/cover.jpg
+thumb: /projects/sector-00-hangar/thumb.webp
 imageAlt: SECTOR 00 采矿空间站机库场景
 engine: Unreal Engine 4
 polycount: 模块化机库套件

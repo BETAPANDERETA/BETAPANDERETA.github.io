@@ -4,7 +4,9 @@ summary: Stylized hard-surface drone for Undeads, under 20k tris with three text
 slug: stylized-drone
 locale: en
 categories: [props]
-image: /images/projects/stylized-drone.jpg
+image: /images/projects/stylized-drone.jpg
+cover: /projects/stylized-drone/cover.jpg
+thumb: /projects/stylized-drone/thumb.webp
 imageAlt: Stylized drone asset for Undeads
 engine: Unity
 polycount: Under 20k tris

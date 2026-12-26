@@ -4,7 +4,9 @@ summary: Game-ready Dark Souls III settlement study with tileable materials, mod
 slug: corvian-settlement
 locale: en
 categories: [environments]
-image: /images/projects/corvian-settlement.jpg
+image: /images/projects/corvian-settlement.jpg
+cover: /projects/corvian-settlement/cover.webp
+thumb: /projects/corvian-settlement/thumb.webp
 imageAlt: Corvian settlement diorama game-ready environment
 engine: Real-time diorama
 polycount: Game-ready modular kit

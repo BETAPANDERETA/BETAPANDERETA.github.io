@@ -4,7 +4,9 @@ summary: First full Unreal environment practice, built over about a month with d
 slug: temple-ruins
 locale: en
 categories: [environments]
-image: /images/projects/temple-ruins.jpg
+image: /images/projects/temple-ruins.jpg
+cover: /projects/temple-ruins/cover.jpg
+thumb: /projects/temple-ruins/thumb.webp
 imageAlt: Temple ruins Unreal Engine environment
 engine: Unreal Engine 5
 polycount: Environment kit

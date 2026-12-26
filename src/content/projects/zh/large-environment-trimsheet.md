@@ -4,7 +4,9 @@ summary: 面向移动端预算的大型场景资产，结合混合 Trimsheet 与
 slug: large-environment-trimsheet
 locale: zh
 categories: [environments]
-image: /images/projects/large-environment-trimsheet.jpg
+image: /images/projects/large-environment-trimsheet.jpg
+cover: /projects/large-environment-trimsheet/cover.jpg
+thumb: /projects/large-environment-trimsheet/thumb.webp
 imageAlt: Leonardo Betancur Díaz 的大型场景资产 Trimsheet 研究
 engine: Unreal Engine
 polycount: 低于 1.5 万三角面

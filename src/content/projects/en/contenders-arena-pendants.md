@@ -4,7 +4,9 @@ summary: Studio pendant assets for Contenders Arena covering high-poly, low-poly
 slug: contenders-arena-pendants
 locale: en
 categories: [props]
-image: /images/projects/contenders-arena-pendants.jpg
+image: /images/projects/contenders-arena-pendants.jpg
+cover: /projects/contenders-arena-pendants/cover.webp
+thumb: /projects/contenders-arena-pendants/thumb.webp
 imageAlt: Contenders Arena pendant assets for Gamecan
 engine: Unreal Engine
 polycount: Game-ready studio assets

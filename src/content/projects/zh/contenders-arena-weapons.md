@@ -4,7 +4,9 @@ summary: 为 Contenders Arena 制作的武器概念与斧头变体，并在美�
 slug: contenders-arena-weapons
 locale: zh
 categories: [props]
-image: /images/projects/contenders-arena-weapons.jpg
+image: /images/projects/contenders-arena-weapons.jpg
+cover: /projects/contenders-arena-weapons/cover.webp
+thumb: /projects/contenders-arena-weapons/thumb.webp
 imageAlt: Gamecan Contenders Arena 武器资产
 engine: Unreal Engine
 polycount: 工作室游戏就绪资产

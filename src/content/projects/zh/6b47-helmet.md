@@ -4,7 +4,9 @@ summary: 面向 DayZ 的游戏就绪 6B47 俄式作战头盔，两套贴图，�
 slug: 6b47-helmet
 locale: zh
 categories: [props]
-image: /images/projects/6b47-helmet.jpg
+image: /images/projects/6b47-helmet.jpg
+cover: /projects/6b47-helmet/cover.jpg
+thumb: /projects/6b47-helmet/thumb.webp
 imageAlt: 面向 DayZ 的 6B47 俄式作战头盔
 engine: DayZ
 polycount: 约 2 万多边形

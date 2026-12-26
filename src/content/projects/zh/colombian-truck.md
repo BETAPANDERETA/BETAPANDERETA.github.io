@@ -4,7 +4,9 @@ summary: 在 Streamline Studios 哥伦比亚期间制作的游戏就绪 Chiva �
 slug: colombian-truck
 locale: zh
 categories: [props]
-image: /images/projects/colombian-truck.jpg
+image: /images/projects/colombian-truck.jpg
+cover: /projects/colombian-truck/cover.webp
+thumb: /projects/colombian-truck/thumb.webp
 imageAlt: 传统哥伦比亚 Chiva 卡车游戏资产
 engine: Unreal Engine
 polycount: 游戏就绪载具

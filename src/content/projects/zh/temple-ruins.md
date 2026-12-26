@@ -4,7 +4,9 @@ summary: 首次完整 Unreal 场景练习，历时约一个月，包含动态光
 slug: temple-ruins
 locale: zh
 categories: [environments]
-image: /images/projects/temple-ruins.jpg
+image: /images/projects/temple-ruins.jpg
+cover: /projects/temple-ruins/cover.jpg
+thumb: /projects/temple-ruins/thumb.webp
 imageAlt: 神庙废墟 Unreal Engine 场景
 engine: Unreal Engine 5
 polycount: 场景套件

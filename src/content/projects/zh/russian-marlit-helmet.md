@@ -4,7 +4,9 @@ summary: 面向 DayZ 的游戏就绪硬表面头盔，低模 4.1 万三角面，
 slug: russian-marlit-helmet
 locale: zh
 categories: [props]
-image: /images/projects/russian-marlit-helmet.jpg
+image: /images/projects/russian-marlit-helmet.jpg
+cover: /projects/russian-marlit-helmet/cover.jpg
+thumb: /projects/russian-marlit-helmet/thumb.webp
 imageAlt: 面向 DayZ 的俄式 Marlit 头盔游戏资产
 engine: Unreal Engine
 polycount: 4.1 万三角面

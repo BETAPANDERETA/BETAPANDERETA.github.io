@@ -4,7 +4,9 @@ summary: Mobile-budget environment asset built with hybrid trimsheets and tileab
 slug: large-environment-trimsheet
 locale: en
 categories: [environments]
-image: /images/projects/large-environment-trimsheet.jpg
+image: /images/projects/large-environment-trimsheet.jpg
+cover: /projects/large-environment-trimsheet/cover.jpg
+thumb: /projects/large-environment-trimsheet/thumb.webp
 imageAlt: Large environment asset trimsheet study by Leonardo Betancur Díaz
 engine: Unreal Engine
 polycount: Under 15k tris

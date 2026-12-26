@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import type { Locale } from '../i18n';
 import { localeHref, ui } from '../i18n';
-import { SITE, awards, experience, press, shipped, studioLogos, talks, toolLogos } from '../lib/site';
+import { SITE, awards, experienceCards, press, shipped, studioLogos, talks, toolLogos } from '../lib/site';
 import { withBase } from '../lib/urls';
 import ArtworkFrame from './ArtworkFrame.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -58,8 +58,8 @@ const t =
           },
         ],
         viewProject: 'View project',
-        archiveKicker: 'Archive',
-        archiveTitle: 'All 19 projects',
+        archiveKicker: 'Portfolio',
+        archiveTitle: 'Portfolio',
         archiveNote: 'In the same order as ArtStation.',
         aboutKicker: 'About',
         aboutTitle: 'Environments, props, and the tools behind them',
@@ -105,8 +105,8 @@ const t =
           },
         ],
         viewProject: '查看项目',
-        archiveKicker: '作品档案',
-        archiveTitle: '全部 19 个项目',
+        archiveKicker: '作品集',
+        archiveTitle: '作品集',
         archiveNote: '顺序与 ArtStation 一致。',
         aboutKicker: '关于',
         aboutTitle: '场景、道具，以及背后的工具',
@@ -144,10 +144,19 @@ const t =
     <p class="hero__role">{t.role}</p>
     <p class="hero__role-sub">{t.roleSub}</p>
     <p class="hero__lead">{t.lead}</p>
-    <div class="cta-row">
+    <div class="cta-row hero__cta">
       <a class="btn btn--solid" href="#work">{copy.ctaWork}</a>
-      <a class="btn btn--ghost" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn--ghost" href={SITE.artstation} target="_blank" rel="noopener">ArtStation</a>
+      <div class="hero__socials">
+        <a class="social-icon" href={SITE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <img class="social-icon--invert" src={withBase('/images/logos/socials/linkedin.svg')} alt="LinkedIn" width="24" height="24" />
+        </a>
+        <a class="social-icon" href={SITE.artstation} target="_blank" rel="noopener" aria-label="ArtStation" title="ArtStation">
+          <img src={withBase('/images/logos/socials/artstation.svg')} alt="ArtStation" width="24" height="24" />
+        </a>
+        <a class="social-icon" href={SITE.rookies} target="_blank" rel="noopener" aria-label="The Rookies" title="The Rookies">
+          <img src={withBase('/images/logos/socials/rookies.svg')} alt="The Rookies" width="24" height="24" />
+        </a>
+      </div>
     </div>
   </div>
 
@@ -179,72 +188,6 @@ const t =
   </div>
 </section>
 
-<section class="band highlights" id="highlights">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <p class="kicker">{t.highlightsKicker}</p>
-        <h2>{t.highlightsTitle}</h2>
-      </div>
-      <p class="section-index mono">01 — 03</p>
-    </div>
-    <div class="highlight-list">
-      {
-        t.highlights.map((h, i) => (
-          <article class:list={['highlight', 'reveal', { 'highlight--flip': i % 2 === 1 }]}>
-            <a class="highlight__media" href={localeHref(locale, `/work/${h.slug}`)} tabindex="-1" aria-hidden="true">
-              {h.video ? (
-                <video
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  poster={withBase(h.poster!)}
-                  data-loop-video
-                >
-                  <source src={withBase(h.video)} type="video/mp4" />
-                </video>
-              ) : (
-                sector && <ArtworkFrame src={sector.data.image} alt="" />
-              )}
-            </a>
-            <div class="highlight__body">
-              <p class="highlight__num">{h.n}</p>
-              <p class="kicker">{h.meta}</p>
-              <h3>{h.title}</h3>
-              <p class="muted">{h.body}</p>
-              <a class="text-link" href={localeHref(locale, `/work/${h.slug}`)}>
-                {t.viewProject} <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
-<section class="band archive" id="work">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <p class="kicker">{t.archiveKicker}</p>
-        <h2>{t.archiveTitle}</h2>
-        <p class="muted section-note">{t.archiveNote}</p>
-      </div>
-      <a class="text-link" href={SITE.artstation}>{copy.viewAllArtStation} <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="filter reveal" role="group" aria-label={copy.filterLabel}>
-      <button class="filter__btn" type="button" data-filter="all" aria-pressed="true">{copy.filterAll}</button>
-      <button class="filter__btn" type="button" data-filter="environments" aria-pressed="false">{copy.filterEnvironments}</button>
-      <button class="filter__btn" type="button" data-filter="props" aria-pressed="false">{copy.filterProps}</button>
-    </div>
-    <div class="work-grid" id="work-grid">
-      {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
-    </div>
-  </div>
-</section>
-
 <section class="band" id="experience">
   <div class="wrap">
     <div class="section-head reveal">
@@ -258,26 +201,54 @@ const t =
         <span class="years-stat__label">{copy.yearsStat}</span>
       </div>
     </div>
-    <div class="timeline">
+    <div class="xp-grid">
       {
-        experience[locale].map((job) => (
-          <article class="job reveal">
-            <div>
-              <div class="job__meta">{job.dates}</div>
-              <div class="job__meta">{job.location}</div>
+        experienceCards.map((card) => (
+          <a class={`xp-card reveal xp-card--${card.slug}`} href={localeHref(locale, `/experience/${card.slug}`)}>
+            <img
+              class="xp-card__img"
+              src={withBase(card.image)}
+              alt={card.studio}
+              width="600"
+              height="800"
+              loading="lazy"
+            />
+            <div class="xp-card__info">
+              {'logos' in card && card.logos ? (
+                <div class="xp-card__logos">
+                  {card.logos.map((l) => (
+                    <img class="xp-card__logo" src={withBase(l)} alt={card.studio} width="120" height="40" loading="lazy" />
+                  ))}
+                </div>
+              ) : (
+                <img class="xp-card__logo" src={withBase(card.logo!)} alt={card.studio} width="120" height="40" loading="lazy" />
+              )}
+              <p class="xp-card__role">{card.role}</p>
+              <p class="xp-card__date">{card.dates}</p>
+              <span class="xp-card__place">{card.location}</span>
             </div>
-            <div>
-              <h3>{job.role}</h3>
-              <p class="job__studio">{job.studio}</p>
-              <ul>
-                {job.points.map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
+          </a>
         ))
       }
+    </div>
+  </div>
+</section>
+
+<section class="band archive" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">{t.archiveKicker}</p>
+      </div>
+      <a class="text-link" href={SITE.artstation} target="_blank" rel="noopener">{copy.viewOnArtStation} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="filter reveal" role="group" aria-label={copy.filterLabel}>
+      <button class="filter__btn" type="button" data-filter="all" aria-pressed="true">{copy.filterAll}</button>
+      <button class="filter__btn" type="button" data-filter="environments" aria-pressed="false">{copy.filterEnvironments}</button>
+      <button class="filter__btn" type="button" data-filter="props" aria-pressed="false">{copy.filterProps}</button>
+    </div>
+    <div class="work-grid" id="work-grid">
+      {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
     </div>
   </div>
 </section>

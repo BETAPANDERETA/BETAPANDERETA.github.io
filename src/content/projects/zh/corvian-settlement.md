@@ -4,7 +4,9 @@ summary: 可进游戏的《黑暗之魂 III》聚落再演绎，含平铺材质�
 slug: corvian-settlement
 locale: zh
 categories: [environments]
-image: /images/projects/corvian-settlement.jpg
+image: /images/projects/corvian-settlement.jpg
+cover: /projects/corvian-settlement/cover.webp
+thumb: /projects/corvian-settlement/thumb.webp
 imageAlt: Corvian 聚落游戏就绪场景小品
 engine: 实时场景小品
 polycount: 游戏就绪模块套件

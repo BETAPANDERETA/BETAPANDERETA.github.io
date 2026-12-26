@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { experienceCards } from '../../lib/site';
+import { localeHref } from '../../i18n';
+
+export function getStaticPaths() {
+  return experienceCards.map((card) => ({
+    params: { slug: card.slug },
+    props: { card },
+  }));
+}
+
+const { card } = Astro.props;
+---
+
+<BaseLayout locale="en" route={`/experience/${card.slug}/`} title={card.studio} description={`${card.studio} — ${card.dates}`}>
+  <section class="band">
+    <div class="wrap wip-panel">
+      <p class="kicker">Experience</p>
+      <h1>{card.studio}</h1>
+      <p class="muted">{card.location} · {card.dates}</p>
+      <p class="wip-badge">🚧 Under construction</p>
+      <a class="text-link" href={localeHref('en', '/#experience')}>← Back to experience</a>
+    </div>
+  </section>
+</BaseLayout>

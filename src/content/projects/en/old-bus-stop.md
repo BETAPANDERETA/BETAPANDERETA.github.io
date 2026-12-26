@@ -4,7 +4,9 @@ summary: Game-ready environment prop commissioned for Dekogon and released on Fa
 slug: old-bus-stop
 locale: en
 categories: [props]
-image: /images/projects/old-bus-stop.jpg
+image: /images/projects/old-bus-stop.jpg
+cover: /projects/old-bus-stop/cover.webp
+thumb: /projects/old-bus-stop/thumb.webp
 imageAlt: Old bus stop game-ready asset for Dekogon
 engine: Real-time / Fab
 polycount: Game-ready prop
