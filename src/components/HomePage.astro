@@ -214,14 +214,14 @@ const t =
               loading="lazy"
             />
             <div class="xp-card__info">
-              {'logos' in card && card.logos ? (
+              {'logos' in card ? (
                 <div class="xp-card__logos">
                   {card.logos.map((l) => (
                     <img class="xp-card__logo" src={withBase(l)} alt={card.studio} width="120" height="40" loading="lazy" />
                   ))}
                 </div>
               ) : (
-                <img class="xp-card__logo" src={withBase(card.logo!)} alt={card.studio} width="120" height="40" loading="lazy" />
+                <img class="xp-card__logo" src={withBase(card.logo)} alt={card.studio} width="120" height="40" loading="lazy" />
               )}
               <p class="xp-card__role">{card.role}</p>
               <p class="xp-card__date">{card.dates}</p>
