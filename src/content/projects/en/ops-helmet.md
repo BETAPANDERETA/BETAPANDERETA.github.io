@@ -3,7 +3,7 @@ title: OPS Helmet — DayZ
 summary: End-to-end DayZ combat helmet with two texture sets and about 24k polygons.
 slug: ops-helmet
 locale: en
-categories: [helmets]
+categories: [props]
 image: /images/projects/ops-helmet.jpg
 imageAlt: OPS combat helmet for DayZ
 engine: DayZ

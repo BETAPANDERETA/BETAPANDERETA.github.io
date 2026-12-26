@@ -3,7 +3,7 @@ title: LHZ Helmet — Highpoly WIP
 summary: Russian LHZ helmet currently in high-poly, with hard-surface parts in Blender and cloth developed in a Blender / Marvelous Designer hybrid.
 slug: lhz-helmet
 locale: en
-categories: [helmets]
+categories: [props]
 image: /images/projects/lhz-helmet.jpg
 imageAlt: LHZ helmet high-poly work in progress
 engine: High-poly lookdev

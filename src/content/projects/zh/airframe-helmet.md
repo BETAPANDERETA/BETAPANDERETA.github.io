@@ -3,7 +3,7 @@ title: Airframe 头盔 — DayZ
 summary: 面向 DayZ 的游戏就绪 Airframe 作战头盔，两套贴图，约 2.4 万多边形。
 slug: airframe-helmet
 locale: zh
-categories: [helmets]
+categories: [props]
 image: /images/projects/airframe-helmet.jpg
 imageAlt: 面向 DayZ 的 Airframe 作战头盔
 engine: DayZ

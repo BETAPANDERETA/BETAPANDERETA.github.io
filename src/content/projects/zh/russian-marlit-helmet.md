@@ -3,7 +3,7 @@ title: 俄式 Marlit 头盔 — DayZ
 summary: 面向 DayZ 的游戏就绪硬表面头盔，低模 4.1 万三角面，三套独立贴图。
 slug: russian-marlit-helmet
 locale: zh
-categories: [helmets]
+categories: [props]
 image: /images/projects/russian-marlit-helmet.jpg
 imageAlt: 面向 DayZ 的俄式 Marlit 头盔游戏资产
 engine: Unreal Engine

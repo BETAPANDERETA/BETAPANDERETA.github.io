@@ -3,7 +3,7 @@ title: COBAT 头盔 — ARMA Reforger
 summary: 为 FFAA 社区制作的西班牙武装力量 COBAT 头盔，一套独立贴图，约 2.3 万三角面。
 slug: cobat-helmet
 locale: zh
-categories: [helmets]
+categories: [props]
 image: /images/projects/cobat-helmet.jpg
 imageAlt: 面向 ARMA Reforger FFAA 的 COBAT 头盔
 engine: ARMA Reforger / ARMA 3

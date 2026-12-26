@@ -7,7 +7,7 @@ const projectSchema = z.object({
   summary: z.string(),
   slug: z.string(),
   locale: z.enum(['en', 'zh']),
-  categories: z.array(z.enum(['helmets', 'props', 'environments'])),
+  categories: z.array(z.enum(['props', 'environments'])),
   image: z.string(),
   imageAlt: z.string(),
   engine: z.string(),

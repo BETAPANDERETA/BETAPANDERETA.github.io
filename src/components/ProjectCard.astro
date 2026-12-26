@@ -13,8 +13,8 @@ const { locale, project } = Astro.props;
 const data = project.data;
 const index = String(data.order).padStart(2, '0');
 const categoryLabel = {
-  en: { environments: 'Environment', props: 'Prop', helmets: 'Helmet' },
-  zh: { environments: '场景', props: '道具', helmets: '头盔' },
+  en: { environments: 'Environment', props: 'Prop' },
+  zh: { environments: '场景', props: '道具' },
 } as const;
 const category = data.categories[0];
 ---

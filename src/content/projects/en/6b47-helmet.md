@@ -3,7 +3,7 @@ title: 6B47 Helmet — DayZ
 summary: Game-ready 6B47 Russian combat helmet for DayZ with two texture sets and about 20k polygons.
 slug: 6b47-helmet
 locale: en
-categories: [helmets]
+categories: [props]
 image: /images/projects/6b47-helmet.jpg
 imageAlt: 6B47 Russian combat helmet for DayZ
 engine: DayZ

@@ -3,7 +3,7 @@ title: COBAT Helmet — ARMA Reforger
 summary: Spanish Armed Forces COBAT helmet for the FFAA ARMA Reforger community, with one unique texture set and about 23k triangles.
 slug: cobat-helmet
 locale: en
-categories: [helmets]
+categories: [props]
 image: /images/projects/cobat-helmet.jpg
 imageAlt: COBAT helmet for ARMA Reforger FFAA
 engine: ARMA Reforger / ARMA 3
