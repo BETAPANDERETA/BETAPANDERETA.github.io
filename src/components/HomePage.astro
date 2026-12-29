@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import type { Locale } from '../i18n';
 import { localeHref, ui } from '../i18n';
-import { SITE, awards, experienceCards, press, shipped, studioLogos, talks, toolLogos } from '../lib/site';
+import { SITE, awardCards, awards, experienceCards, press, shipped, shippedMedia, studioLogos, talks, toolLogos } from '../lib/site';
 import { withBase } from '../lib/urls';
 import ArtworkFrame from './ArtworkFrame.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -16,8 +16,14 @@ const copy = ui[locale];
 const projects = (await getCollection('projects', ({ data }) => data.locale === locale)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const bySlug = (slug: string) => projects.find((p) => p.data.slug === slug);
-const sector = bySlug('sector-00-hangar');
+// Map a talk link label to its icon in socials/. Falls back to the web icon.
+const linkIcon = (label: string): string => {
+  const l = label.toLowerCase();
+  if (l.includes('youtube')) return '/images/logos/socials/youtube.svg';
+  if (l.includes('bilibili') || l.includes('哔哩')) return '/images/logos/socials/bilibili.svg';
+  if (l.includes('course') || l.includes('课程')) return '/images/logos/socials/course.svg';
+  return '/images/logos/socials/web.svg';
+};
 
 const t =
   locale === 'en'
@@ -257,18 +263,33 @@ const t =
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <p class="kicker">{copy.shipped}</p>
         <h2>{copy.shipped}</h2>
       </div>
     </div>
-    <div class="title-grid">
+    <div class="talks-grid">
       {
-        shipped[locale].map((item) => (
-          <article class="card reveal">
-            <p class="kicker">{item.meta}</p>
-            <h3>{'href' in item && item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
-            <p>{item.detail}</p>
-          </article>
+        shipped[locale].map((item, i) => (
+          <a class={`talk-row title-row reveal title-row--${shippedMedia[i].slug}`} href={item.href} target="_blank" rel="noopener">
+            <div class="talk-row__thumb title-row__thumb">
+              <img
+                class="title-row__img"
+                src={withBase(shippedMedia[i].image)}
+                alt={item.title}
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+            </div>
+            <div class="talk-row__content title-row__content">
+              <p class="title-row__meta">{item.meta}</p>
+              <h3 class="title-row__title">{item.title}</h3>
+              <p class="title-row__desc">{item.detail}</p>
+            </div>
+            <span class="talk-row__arrow" aria-hidden="true">→</span>
+            <div class="title-row__overlay">
+              <img class="title-row__logo" src={withBase(shippedMedia[i].logo)} alt={item.title} width="160" height="60" loading="lazy" />
+            </div>
+          </a>
         ))
       }
     </div>
@@ -279,35 +300,40 @@ const t =
   <div class="wrap">
     <div class="section-head reveal talks-head">
       <div>
-        <p class="section-index mono">03</p>
         <p class="kicker">{copy.speakingLabel}</p>
         <h2>{copy.speakingTeaching}</h2>
       </div>
     </div>
     <div class="talks-grid">
       {
-        talks[locale].map((talk) => (
-          <article class="talk-row reveal">
-            <a class="talk-row__thumb" href={talk.links[0].href} tabindex="-1" aria-hidden="true">
-              <img src={withBase(talk.image)} alt="" width="640" height="360" loading="lazy" decoding="async" />
-            </a>
-            <time class="talk-row__date">
-              <span class="talk-row__month">{talk.month}</span>
-              <span class="talk-row__year">{talk.year}</span>
-            </time>
-            <div class="talk-row__content">
-              <p class="kicker">{talk.kicker}</p>
-              <h3><a href={talk.links[0].href}>{talk.title}</a></h3>
-              <p class="talk-row__desc">{talk.body}</p>
-              <div class="link-row">
-                {talk.links.map((link) => (
-                  <a href={link.href}>{link.label}</a>
-                ))}
+        talks[locale].map((talk) => {
+          // YouTube first, then the rest; the card points at the primary link.
+          const ordered = [...talk.links].sort((a, b) => {
+            const ay = a.label.toLowerCase().includes('youtube') ? 0 : 1;
+            const by = b.label.toLowerCase().includes('youtube') ? 0 : 1;
+            return ay - by;
+          });
+          const primary = ordered[0].href;
+          return (
+            <article class="talk-row talk-card reveal">
+              <a class="talk-row__thumb talk-card__thumb" href={primary} target="_blank" rel="noopener" aria-label={talk.title}>
+                <img class="talk-card__img" src={withBase(talk.image)} alt={talk.title} width="640" height="360" loading="lazy" decoding="async" />
+              </a>
+              <div class="talk-row__content talk-card__content">
+                <p class="title-row__meta">{talk.kicker}</p>
+                <h3 class="title-row__title"><a href={primary} target="_blank" rel="noopener">{talk.title}</a></h3>
+                <p class="title-row__desc">{talk.body}</p>
+                <div class="talk-card__links">
+                  {ordered.map((link) => (
+                    <a class="talk-card__icon" href={link.href} target="_blank" rel="noopener" aria-label={link.label} title={link.label}>
+                      <img src={withBase(linkIcon(link.label))} alt={link.label} width="22" height="22" />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-            <span class="talk-row__arrow" aria-hidden="true">→</span>
-          </article>
-        ))
+            </article>
+          );
+        })
       }
     </div>
   </div>
@@ -317,19 +343,28 @@ const t =
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <p class="section-index mono">04</p>
         <p class="kicker">{copy.awardsLabel}</p>
         <h2>{copy.awardsTitle}</h2>
       </div>
     </div>
-    <div class="title-grid">
+    <div class="xp-grid award-grid">
       {
-        awards[locale].map((award) => (
-          <article class="card reveal">
-            <p class="kicker">The Rookies</p>
-            <h3>{award.title}</h3>
-            <p>{award.meta}</p>
-          </article>
+        awards[locale].map((award, i) => (
+          <a class="xp-card award-card reveal" href={awardCards[i].href} target="_blank" rel="noopener">
+            <img
+              class="xp-card__img"
+              src={withBase(awardCards[i].image)}
+              alt={award.title}
+              width="600"
+              height="800"
+              loading="lazy"
+            />
+            <div class="xp-card__info">
+              <img class="xp-card__logo" src={withBase(awardCards[i].logo)} alt="The Rookies" width="120" height="40" loading="lazy" />
+              <p class="xp-card__role">{award.title}</p>
+              <p class="xp-card__date">{award.meta}</p>
+            </div>
+          </a>
         ))
       }
     </div>
@@ -340,7 +375,6 @@ const t =
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <p class="section-index mono">05</p>
         <p class="kicker">{copy.pressLabel}</p>
         <h2>{copy.pressTitle}</h2>
       </div>
