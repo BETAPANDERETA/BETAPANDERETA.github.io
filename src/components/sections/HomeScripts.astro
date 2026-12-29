@@ -1,0 +1,112 @@
+---
+// Client-side behavior for the home page:
+// work filter, hero/loop video playback, scroll reveals, and the years counter.
+// Respects prefers-reduced-motion.
+---
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll('#work-grid [data-categories]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter') || 'all';
+        const scrollY = window.scrollY;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        cards.forEach((card) => {
+          const categories = (card.getAttribute('data-categories') || '').split(' ');
+          const show = filter === 'all' || categories.includes(filter);
+          card.toggleAttribute('hidden', !show);
+        });
+        window.scrollTo(0, scrollY);
+      });
+    });
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroVideo = document.querySelector('[data-hero-video]');
+    if (heroVideo instanceof HTMLVideoElement) {
+      if (reduce) {
+        heroVideo.removeAttribute('autoplay');
+        heroVideo.pause();
+      } else {
+        heroVideo.play().catch(() => {});
+      }
+    }
+
+    const loops = Array.from(document.querySelectorAll('[data-loop-video]')).filter((v) => v instanceof HTMLVideoElement);
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const v = entry.target;
+            if (!(v instanceof HTMLVideoElement)) return;
+            if (entry.isIntersecting && !reduce) {
+              v.preload = 'auto';
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
+      loops.forEach((v) => videoObserver.observe(v));
+
+      const reveals = Array.from(document.querySelectorAll('.reveal'));
+      if (reduce) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        document.documentElement.classList.add('js-reveal');
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        reveals.forEach((el) => revealObserver.observe(el));
+      }
+    } else {
+      reveals_fallback();
+    }
+    function reveals_fallback() {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    }
+
+    const counters = Array.from(document.querySelectorAll('[data-count-to]')).filter((el) => el instanceof HTMLElement);
+    counters.forEach((counter) => {
+      const target = parseInt(counter.getAttribute('data-count-to') || '0', 10);
+      if (reduce || !('IntersectionObserver' in window)) {
+        counter.textContent = String(target);
+        return;
+      }
+      const run = () => {
+        const duration = 1200;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          counter.textContent = String(Math.round(eased * target));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              run();
+              countObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.6 },
+      );
+      countObserver.observe(counter);
+    });
+  })();
+</script>

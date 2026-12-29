@@ -1,0 +1,78 @@
+---
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { SITE } from '../../data/site';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+
+const t =
+  locale === 'en'
+    ? {
+        eyebrow: '3D Artist',
+        role: '3D Artist',
+        roleSub: 'Specialized in video games & beyond-games experiences',
+        lead: "5+ years crafting game-ready assets for studios like Magic Media, Dekogon, Gamecan, and Streamline Studios. I've shipped work with teams across Asia, Europe, and the Americas.",
+        scroll: 'Scroll down',
+      }
+    : {
+        eyebrow: '三维美术',
+        role: '三维美术',
+        roleSub: '专注游戏及延展体验（beyond-games）',
+        lead: '五年以上为游戏制作可进引擎资产的经验，曾与 Magic Media、Dekogon、Gamecan、Streamline Studios 等工作室合作，并与亚洲、欧洲及美洲的团队交付项目。',
+        scroll: '向下滚动',
+      };
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={withBase('/videos/hero-main-poster.jpg')}
+      data-hero-video
+    >
+      <source src={withBase('/videos/hero-main-loop.mp4')} type="video/mp4" />
+    </video>
+    <div class="hero__vignette"></div>
+  </div>
+  <div class="hero__frame" aria-hidden="true"></div>
+
+  <div class="wrap hero__content">
+    <p class="eyebrow hero__eyebrow"><span class="dot"></span>{t.eyebrow}</p>
+    <h1 id="hero-title" class="hero__title">
+      <span>Leonardo</span>
+      <span>Betancur Díaz</span>
+    </h1>
+    <p class="hero__role">{t.role}</p>
+    <p class="hero__role-sub">{t.roleSub}</p>
+    <p class="hero__lead">{t.lead}</p>
+    <div class="cta-row hero__cta">
+      <a class="btn btn--solid" href="#work">{copy.ctaWork}</a>
+      <div class="hero__socials">
+        <a class="social-icon" href={SITE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <img class="social-icon--invert" src={withBase('/images/logos/socials/linkedin.svg')} alt="LinkedIn" width="24" height="24" />
+        </a>
+        <a class="social-icon" href={SITE.artstation} target="_blank" rel="noopener" aria-label="ArtStation" title="ArtStation">
+          <img src={withBase('/images/logos/socials/artstation.svg')} alt="ArtStation" width="24" height="24" />
+        </a>
+        <a class="social-icon" href={SITE.rookies} target="_blank" rel="noopener" aria-label="The Rookies" title="The Rookies">
+          <img src={withBase('/images/logos/socials/rookies.svg')} alt="The Rookies" width="24" height="24" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#stack">
+    <span>{t.scroll}</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+</section>

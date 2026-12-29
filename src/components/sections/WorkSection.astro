@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { SITE } from '../../data/site';
+import ProjectCard from '../ProjectCard.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+const projects = (await getCollection('projects', ({ data }) => data.locale === locale)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const kicker = locale === 'en' ? 'Portfolio' : '作品集';
+---
+
+<section class="band archive" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">{kicker}</p>
+      </div>
+      <a class="text-link" href={SITE.artstation} target="_blank" rel="noopener">{copy.viewOnArtStation} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="filter reveal" role="group" aria-label={copy.filterLabel}>
+      <button class="filter__btn" type="button" data-filter="all" aria-pressed="true">{copy.filterAll}</button>
+      <button class="filter__btn" type="button" data-filter="environments" aria-pressed="false">{copy.filterEnvironments}</button>
+      <button class="filter__btn" type="button" data-filter="props" aria-pressed="false">{copy.filterProps}</button>
+    </div>
+    <div class="work-grid" id="work-grid">
+      {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
+    </div>
+  </div>
+</section>

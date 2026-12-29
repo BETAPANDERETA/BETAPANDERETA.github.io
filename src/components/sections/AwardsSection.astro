@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { awards, awardCards } from '../../data/awards';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+---
+
+<section class="band band--raised" id="awards">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">{copy.awardsLabel}</p>
+        <h2>{copy.awardsTitle}</h2>
+      </div>
+    </div>
+    <div class="xp-grid award-grid">
+      {
+        awards[locale].map((award, i) => (
+          <a class="xp-card award-card reveal" href={awardCards[i].href} target="_blank" rel="noopener">
+            <img
+              class="xp-card__img"
+              src={withBase(awardCards[i].image)}
+              alt={award.title}
+              width="600"
+              height="800"
+              loading="lazy"
+            />
+            <div class="xp-card__info">
+              <img class="xp-card__logo" src={withBase(awardCards[i].logo)} alt="The Rookies" width="120" height="40" loading="lazy" />
+              <p class="xp-card__role">{award.title}</p>
+              <p class="xp-card__date">{award.meta}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

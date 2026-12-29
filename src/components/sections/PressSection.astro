@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { press } from '../../data/press';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+---
+
+<section class="band" id="press">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">{copy.pressLabel}</p>
+        <h2>{copy.pressTitle}</h2>
+      </div>
+    </div>
+    <div class="press-grid">
+      {
+        press[locale].map((item) => (
+          <article class="card reveal">
+            <p class="kicker">{item.outlet}</p>
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.note}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

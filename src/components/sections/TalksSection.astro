@@ -1,0 +1,64 @@
+---
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { talks } from '../../data/talks';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+
+// Map a talk link label to its icon in socials/. Falls back to the web icon.
+const linkIcon = (label: string): string => {
+  const l = label.toLowerCase();
+  if (l.includes('youtube')) return '/images/logos/socials/youtube.svg';
+  if (l.includes('bilibili') || l.includes('哔哩')) return '/images/logos/socials/bilibili.svg';
+  if (l.includes('course') || l.includes('课程')) return '/images/logos/socials/course.svg';
+  return '/images/logos/socials/web.svg';
+};
+---
+
+<section class="band" id="talks">
+  <div class="wrap">
+    <div class="section-head reveal talks-head">
+      <div>
+        <p class="kicker">{copy.speakingLabel}</p>
+        <h2>{copy.speakingTeaching}</h2>
+      </div>
+    </div>
+    <div class="talks-grid">
+      {
+        talks[locale].map((talk) => {
+          // YouTube first, then the rest; the card points at the primary link.
+          const ordered = [...talk.links].sort((a, b) => {
+            const ay = a.label.toLowerCase().includes('youtube') ? 0 : 1;
+            const by = b.label.toLowerCase().includes('youtube') ? 0 : 1;
+            return ay - by;
+          });
+          const primary = ordered[0].href;
+          return (
+            <article class="talk-row talk-card reveal">
+              <a class="talk-row__thumb talk-card__thumb" href={primary} target="_blank" rel="noopener" aria-label={talk.title}>
+                <img class="talk-card__img" src={withBase(talk.image)} alt={talk.title} width="640" height="360" loading="lazy" decoding="async" />
+              </a>
+              <div class="talk-row__content talk-card__content">
+                <p class="title-row__meta">{talk.kicker}</p>
+                <h3 class="title-row__title"><a href={primary} target="_blank" rel="noopener">{talk.title}</a></h3>
+                <p class="title-row__desc">{talk.body}</p>
+                <div class="talk-card__links">
+                  {ordered.map((link) => (
+                    <a class="talk-card__icon" href={link.href} target="_blank" rel="noopener" aria-label={link.label} title={link.label}>
+                      <img src={withBase(linkIcon(link.label))} alt={link.label} width="22" height="22" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

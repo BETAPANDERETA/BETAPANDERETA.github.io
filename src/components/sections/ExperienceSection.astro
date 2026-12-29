@@ -1,0 +1,58 @@
+---
+import type { Locale } from '../../i18n';
+import { localeHref, ui } from '../../i18n';
+import { experienceCards } from '../../data/experience';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+---
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">{copy.experience}</p>
+        <h2>{copy.studioExperience}</h2>
+      </div>
+      <div class="years-stat">
+        <span class="years-stat__num" data-count-to="5">0</span>
+        <span class="years-stat__plus">+</span>
+        <span class="years-stat__label">{copy.yearsStat}</span>
+      </div>
+    </div>
+    <div class="xp-grid">
+      {
+        experienceCards.map((card) => (
+          <a class={`xp-card reveal xp-card--${card.slug}`} href={localeHref(locale, `/experience/${card.slug}`)}>
+            <img
+              class="xp-card__img"
+              src={withBase(card.image)}
+              alt={card.studio}
+              width="600"
+              height="800"
+              loading="lazy"
+            />
+            <div class="xp-card__info">
+              {'logos' in card ? (
+                <div class="xp-card__logos">
+                  {card.logos.map((l) => (
+                    <img class="xp-card__logo" src={withBase(l)} alt={card.studio} width="120" height="40" loading="lazy" />
+                  ))}
+                </div>
+              ) : (
+                <img class="xp-card__logo" src={withBase(card.logo)} alt={card.studio} width="120" height="40" loading="lazy" />
+              )}
+              <p class="xp-card__role">{card.role}</p>
+              <p class="xp-card__date">{card.dates}</p>
+              <span class="xp-card__place">{card.location}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

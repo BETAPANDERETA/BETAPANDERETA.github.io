@@ -1,0 +1,34 @@
+---
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { studioLogos, toolLogos } from '../../data/logos';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+---
+
+<section class="band logos-band" id="stack">
+  <div class="wrap logo-wall reveal">
+    <p class="logo-wall__label kicker">{copy.studiosLabel}</p>
+    <div class="marquee" aria-label={copy.studiosLabel}>
+      <div class="marquee__track">
+        {[...studioLogos, ...studioLogos].map((logo) => (
+          <img class="marquee__logo" src={withBase(logo.src)} alt={logo.name} title={logo.name} loading="lazy" width="120" height="48" />
+        ))}
+      </div>
+    </div>
+
+    <p class="logo-wall__label kicker">{copy.toolsLabel}</p>
+    <div class="marquee marquee--reverse" aria-label={copy.toolsLabel}>
+      <div class="marquee__track">
+        {[...toolLogos, ...toolLogos].map((logo) => (
+          <img class="marquee__logo" src={withBase(logo.src)} alt={logo.name} title={logo.name} loading="lazy" width="120" height="48" />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

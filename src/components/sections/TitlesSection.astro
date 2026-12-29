@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { shipped, shippedMedia } from '../../data/titles';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+---
+
+<section class="band band--raised" id="titles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2>{copy.shipped}</h2>
+      </div>
+    </div>
+    <div class="talks-grid">
+      {
+        shipped[locale].map((item, i) => (
+          <a class={`talk-row title-row reveal title-row--${shippedMedia[i].slug}`} href={item.href} target="_blank" rel="noopener">
+            <div class="talk-row__thumb title-row__thumb">
+              <img
+                class="title-row__img"
+                src={withBase(shippedMedia[i].image)}
+                alt={item.title}
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+            </div>
+            <div class="talk-row__content title-row__content">
+              <p class="title-row__meta">{item.meta}</p>
+              <h3 class="title-row__title">{item.title}</h3>
+              <p class="title-row__desc">{item.detail}</p>
+            </div>
+            <span class="talk-row__arrow" aria-hidden="true">→</span>
+            <div class="title-row__overlay">
+              <img class="title-row__logo" src={withBase(shippedMedia[i].logo)} alt={item.title} width="160" height="60" loading="lazy" />
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
