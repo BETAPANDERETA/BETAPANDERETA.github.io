@@ -18,13 +18,19 @@ const copy = ui[locale];
       <div>{copy.footerNote}</div>
       <div>{copy.rights}</div>
     </div>
-    <div class="link-row">
-      <a href={SITE.artstation}>ArtStation</a>
-      <a href={SITE.linkedin}>{copy.linkedin}</a>
-      <a href={SITE.github}>{copy.github}</a>
-      <a href={SITE.youtube}>{copy.youtube}</a>
-      <a href={SITE.rookies}>{copy.rookies}</a>
-      <a href={SITE.talent}>{copy.talent}</a>
+    <div class="footer-socials">
+      <a class="social-icon" href={SITE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <img class="social-icon--invert" src="/images/logos/socials/linkedin.svg" alt="LinkedIn" width="22" height="22" />
+      </a>
+      <a class="social-icon" href={SITE.artstation} target="_blank" rel="noopener" aria-label="ArtStation" title="ArtStation">
+        <img src="/images/logos/socials/artstation.svg" alt="ArtStation" width="22" height="22" />
+      </a>
+      <a class="social-icon" href={SITE.github} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+        <img class="social-icon--invert" src="/images/logos/socials/github.svg" alt="GitHub" width="22" height="22" />
+      </a>
+      <a class="social-icon" href={SITE.youtube} target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+        <img src="/images/logos/socials/youtube.svg" alt="YouTube" width="22" height="22" />
+      </a>
     </div>
   </div>
 </footer>

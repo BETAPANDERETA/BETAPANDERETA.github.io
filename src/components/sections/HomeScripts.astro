@@ -29,6 +29,19 @@
         heroVideo.removeAttribute('autoplay');
         heroVideo.pause();
       } else {
+        const playlist = (heroVideo.getAttribute('data-hero-playlist') || '')
+          .split(',').map((s) => s.trim()).filter(Boolean);
+        if (playlist.length > 1) {
+          let i = 0;
+          heroVideo.removeAttribute('loop');
+          heroVideo.addEventListener('ended', () => {
+            i = (i + 1) % playlist.length;
+            heroVideo.src = playlist[i];
+            heroVideo.play().catch(() => {});
+          });
+        } else {
+          heroVideo.loop = true;
+        }
         heroVideo.play().catch(() => {});
       }
     }

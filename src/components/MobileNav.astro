@@ -10,11 +10,15 @@ interface Props {
 
 const { locale, route } = Astro.props;
 const copy = ui[locale];
+const shippedLabel = locale === 'en' ? 'Shipped' : '参与项目';
 const items = [
-  { href: localeHref(locale, '/#work'), label: copy.work },
   { href: localeHref(locale, '/#experience'), label: copy.experience },
+  { href: localeHref(locale, '/#work'), label: copy.work },
+  { href: localeHref(locale, '/#titles'), label: shippedLabel },
+  { href: localeHref(locale, '/#recommendations'), label: copy.recommendationsTitle },
   { href: localeHref(locale, '/#talks'), label: copy.talks },
-  { href: localeHref(locale, '/#contact'), label: copy.contact },
+  { href: localeHref(locale, '/#awards'), label: copy.awardsLabel },
+  { href: localeHref(locale, '/#press'), label: copy.pressLabel },
 ];
 ---
 

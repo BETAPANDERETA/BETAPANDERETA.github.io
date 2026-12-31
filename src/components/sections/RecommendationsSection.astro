@@ -1,0 +1,72 @@
+---
+import type { Locale } from '../../i18n';
+import { ui } from '../../i18n';
+import { recommendations, recCards } from '../../data/recommendations';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = ui[locale];
+const items = recommendations[locale];
+// Duplicate the list so the marquee can loop seamlessly.
+const loop = [...items, ...items];
+---
+
+<section class="band" id="recommendations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">{copy.recommendationsLabel}</p>
+        <h2>{copy.recommendationsTitle}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="rec-marquee" role="list">
+    <div class="rec-track">
+      {
+        loop.map((item, i) => {
+          const card = recCards[i % items.length];
+          const Tag = card.href ? 'a' : 'div';
+          return (
+            <Tag
+              class="rec-card"
+              role="listitem"
+              aria-hidden={i >= items.length ? 'true' : undefined}
+              href={card.href || undefined}
+              target={card.href ? '_blank' : undefined}
+              rel={card.href ? 'noopener' : undefined}
+            >
+              <div class="rec-card__person">
+                <img
+                  class="rec-card__photo"
+                  src={withBase(card.photo)}
+                  alt={item.name}
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                />
+                <div class="rec-card__meta">
+                  <p class="rec-card__name">{item.name}</p>
+                  <p class="rec-card__role">{item.title}</p>
+                  {card.companyLogo ? (
+                    <img class="rec-card__company-logo" src={withBase(card.companyLogo)} alt={item.company} loading="lazy" />
+                  ) : (
+                    <p class="rec-card__company">{item.company}</p>
+                  )}
+                </div>
+              </div>
+              <p class="rec-card__quote">{item.quote}</p>
+              {card.logo && (
+                <div class="rec-card__logo-wrap" aria-hidden="true">
+                  <img class="rec-card__logo" src={withBase(card.logo)} alt="" loading="lazy" />
+                </div>
+              )}
+            </Tag>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

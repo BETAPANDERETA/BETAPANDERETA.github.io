@@ -9,10 +9,21 @@ interface Props {
 
 const { locale, route } = Astro.props;
 const copy = ui[locale];
+const shippedLabel = locale === 'en' ? 'Shipped' : '参与项目';
+const moreLabel = locale === 'en' ? 'More' : '更多';
+
+// Primary links shown inline on desktop.
 const items = [
-  { href: localeHref(locale, '/#work'), label: copy.work },
   { href: localeHref(locale, '/#experience'), label: copy.experience },
+  { href: localeHref(locale, '/#work'), label: copy.work },
+  { href: localeHref(locale, '/#titles'), label: shippedLabel },
+  { href: localeHref(locale, '/#recommendations'), label: copy.recommendationsTitle },
+];
+// Secondary links tucked under the "More" dropdown.
+const moreItems = [
   { href: localeHref(locale, '/#talks'), label: copy.talks },
+  { href: localeHref(locale, '/#awards'), label: copy.awardsLabel },
+  { href: localeHref(locale, '/#press'), label: copy.pressLabel },
 ];
 ---
 
@@ -23,6 +34,12 @@ const items = [
     </a>
     <nav class="nav-desktop" aria-label={copy.nav}>
       {items.map((item) => <a href={item.href}>{item.label}</a>)}
+      <details class="nav-more">
+        <summary>{moreLabel}<span class="nav-more__caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more__menu">
+          {moreItems.map((item) => <a href={item.href}>{item.label}</a>)}
+        </div>
+      </details>
       <div class="lang-switch" aria-label={copy.language}>
         {
           locales.map((code, i) => (

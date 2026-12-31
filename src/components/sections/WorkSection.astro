@@ -30,7 +30,7 @@ const kicker = locale === 'en' ? 'Portfolio' : '作品集';
       <button class="filter__btn" type="button" data-filter="props" aria-pressed="false">{copy.filterProps}</button>
     </div>
     <div class="work-grid" id="work-grid">
-      {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
+      {projects.map((project) => <ProjectCard project={project} />)}
     </div>
   </div>
 </section>

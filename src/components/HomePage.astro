@@ -11,7 +11,7 @@ import TitlesSection from './sections/TitlesSection.astro';
 import TalksSection from './sections/TalksSection.astro';
 import AwardsSection from './sections/AwardsSection.astro';
 import PressSection from './sections/PressSection.astro';
-import ContactSection from './sections/ContactSection.astro';
+import RecommendationsSection from './sections/RecommendationsSection.astro';
 import HomeScripts from './sections/HomeScripts.astro';
 
 interface Props {
@@ -22,11 +22,11 @@ const { locale } = Astro.props;
 
 <HeroSection locale={locale} />
 <StackSection locale={locale} />
+<RecommendationsSection locale={locale} />
 <ExperienceSection locale={locale} />
 <WorkSection locale={locale} />
 <TitlesSection locale={locale} />
+<PressSection locale={locale} />
 <TalksSection locale={locale} />
 <AwardsSection locale={locale} />
-<PressSection locale={locale} />
-<ContactSection locale={locale} />
 <HomeScripts />

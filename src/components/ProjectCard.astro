@@ -1,19 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import type { Locale } from '../i18n';
-import { localeHref } from '../i18n';
 import { withBase } from '../lib/urls';
 import { toolLogos } from '../data/logos';
 import ArtworkFrame from './ArtworkFrame.astro';
 
 interface Props {
-  locale: Locale;
   project: CollectionEntry<'projects'>;
 }
 
-const { locale, project } = Astro.props;
+const { project } = Astro.props;
 const data = project.data;
-const thumbSrc = data.thumb ?? data.cover ?? data.image;
+const thumbSrc = data.thumb;
 
 // Map each tool logo to the words that identify it in a project's `software` field.
 const toolMatch: Record<string, string[]> = {
@@ -35,7 +32,9 @@ const toolIcons = toolLogos.filter((logo) =>
 
 <a
   class="project-card reveal"
-  href={localeHref(locale, `/work/${data.slug}`)}
+  href={data.artstation}
+  target="_blank"
+  rel="noopener"
   data-categories={data.categories.join(' ')}
   style={`--card-delay: ${(data.order % 5) * 60}ms`}
 >

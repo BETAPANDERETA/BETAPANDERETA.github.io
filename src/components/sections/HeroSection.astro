@@ -34,11 +34,16 @@ const t =
       class="hero__video"
       autoplay
       muted
-      loop
       playsinline
       preload="metadata"
       poster={withBase('/videos/hero-main-poster.jpg')}
       data-hero-video
+      data-hero-playlist={[
+        '/videos/hero-main-loop.mp4',
+        '/videos/hero-environment-loop.mp4',
+        '/videos/helmet-dark-loop.mp4',
+        '/videos/space-station-breakdown.mp4',
+      ].map((v) => withBase(v)).join(',')}
     >
       <source src={withBase('/videos/hero-main-loop.mp4')} type="video/mp4" />
     </video>

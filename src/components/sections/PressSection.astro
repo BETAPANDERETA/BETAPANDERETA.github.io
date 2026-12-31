@@ -1,7 +1,8 @@
 ---
 import type { Locale } from '../../i18n';
 import { ui } from '../../i18n';
-import { press } from '../../data/press';
+import { press, pressCards } from '../../data/press';
+import { withBase } from '../../lib/urls';
 
 interface Props {
   locale: Locale;
@@ -18,15 +19,34 @@ const copy = ui[locale];
         <h2>{copy.pressTitle}</h2>
       </div>
     </div>
-    <div class="press-grid">
+    <div class="xp-grid press-grid-cards">
       {
-        press[locale].map((item) => (
-          <article class="card reveal">
-            <p class="kicker">{item.outlet}</p>
-            <h3><a href={item.href}>{item.title}</a></h3>
-            <p>{item.note}</p>
-          </article>
-        ))
+        press[locale].map((item, i) => {
+          const card = pressCards[i];
+          const Tag = card.href ? 'a' : 'div';
+          return (
+            <Tag
+              class="xp-card press-card reveal"
+              href={card.href || undefined}
+              target={card.href ? '_blank' : undefined}
+              rel={card.href ? 'noopener' : undefined}
+            >
+              <img
+                class="xp-card__img"
+                src={withBase(card.image)}
+                alt={item.title}
+                width="600"
+                height="800"
+                loading="lazy"
+              />
+              <div class="xp-card__info">
+                <img class="press-card__logo" src={withBase(card.logo)} alt={item.outlet} width="120" height="32" loading="lazy" />
+                <p class="xp-card__role">{item.title}</p>
+                <p class="xp-card__date">{item.year}</p>
+              </div>
+            </Tag>
+          );
+        })
       }
     </div>
   </div>

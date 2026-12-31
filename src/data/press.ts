@@ -1,56 +1,33 @@
-// Press section. Each entry: outlet, title, link, and a short note. Bilingual.
+// Press & Features section.
+// `press` = bilingual text (outlet, title, year). `pressCards` = image + optional
+// link, SAME ORDER as `press`. A card with no `href` is not clickable (Lady Maria).
+// To add: add a row to BOTH arrays at the same position + a cover in
+// public/images/press/<slug>/cover.webp.
+
+export const pressCards = [
+  { slug: 'tactical-girl', image: '/images/press/tactical-girl/cover.webp', logo: '/images/logos/socials/rookies.svg', href: 'https://www.therookies.co/projects/81038' },
+  { slug: 'handless-girl', image: '/images/press/handless-girl/cover.webp', logo: '/images/logos/socials/renderhub.svg', href: 'https://www.renderhub.com/blog/the-handless-girl-and-her-mechanical-grace-in-gears-by-leonardo-betancur-d-az' },
+  { slug: 'scifi-environment-ue5', image: '/images/press/scifi-environment-ue5/cover.webp', logo: '/images/logos/socials/80lv.svg', href: 'https://80.lv/articles/creating-a-realistic-sci-fi-environment-with-substance-painter-and-ue5' },
+  { slug: 'nokia-handheld', image: '/images/press/nokia-handheld/cover.webp', logo: '/images/logos/socials/80lv.svg', href: 'https://80.lv/articles/artist-imagined-most-famous-nokia-phone-as-handheld' },
+  { slug: 'lady-maria', image: '/images/press/lady-maria/cover.webp', logo: '/images/logos/socials/renderout.svg', href: '' },
+  { slug: 'scifi-hangar', image: '/images/press/scifi-hangar/cover.webp', logo: '/images/logos/socials/GameArtist.svg', href: 'https://gamesartist.co.uk/hangar-environment-breakdown-leonardo-betancur/' },
+] as const;
 
 export const press = {
   en: [
-    {
-      outlet: '80 Level',
-      title: 'Space Complex Rest Room — environment feature',
-      href: 'https://www.therookies.co/entries/14828',
-      note: 'Trimsheets, decals, and procedural materials in Unreal Engine 5. Also listed on the 80 Level Talent profile.',
-    },
-    {
-      outlet: '80 Level',
-      title: 'Artist Imagined Most Famous Nokia Phone as Handheld',
-      href: 'https://80.lv/articles/artist-imagined-most-famous-nokia-phone-as-handheld',
-      note: 'Game-ready prop based on Iwse Zhang’s Nokia W3310 concept.',
-    },
-    {
-      outlet: 'Games Artist UK',
-      title: 'Hangar — Environment Breakdown',
-      href: 'https://gamesartist.co.uk/hangar-environment-breakdown-leonardo-betancur/',
-      note: 'Non-destructive modeling, sci-fi texturing, and dynamic lighting in Unreal Engine 4.26.',
-    },
-    {
-      outlet: 'Renderout.es',
-      title: 'Lady María 3D character breakdown',
-      href: 'https://www.blendernation.com/headers/bloodborne-fan-art-lady-maria/',
-      note: 'Blender sculpt, texture, and render of a Bloodborne fan-art character. Magazine issue: Renderout! #43, March 2025.',
-    },
+    { outlet: 'The Rookies', title: 'Tactical Girl — Concept made fully in Blender', year: '2025' },
+    { outlet: 'RenderHub', title: 'The Handless Girl and Her Mechanical Grace in Gears', year: '2025' },
+    { outlet: '80 Level', title: 'Creating a Realistic Sci-Fi Environment with Substance Painter and UE5', year: '2022' },
+    { outlet: '80 Level', title: 'Artist Imagined Most Famous Nokia Phone as Handheld', year: '2024' },
+    { outlet: 'Renderout!', title: 'Lady María Fan Art made in Blender', year: '2025' },
+    { outlet: 'Games Artist UK', title: 'REVOVER: Sci-Fi Hangar — 3D Environment Breakdown', year: '2021' },
   ],
   zh: [
-    {
-      outlet: '80 Level',
-      title: 'Space Complex Rest Room 场景专题',
-      href: 'https://www.therookies.co/entries/14828',
-      note: 'Unreal Engine 5 中的 Trimsheet、贴花与程序材质。作品亦收录于 80 Level Talent。',
-    },
-    {
-      outlet: '80 Level',
-      title: '把经典诺基亚做成掌机的三维道具',
-      href: 'https://80.lv/articles/artist-imagined-most-famous-nokia-phone-as-handheld',
-      note: '基于 Iwse Zhang 诺基亚 W3310 概念的可进游戏道具。',
-    },
-    {
-      outlet: 'Games Artist UK',
-      title: '机库场景分解',
-      href: 'https://gamesartist.co.uk/hangar-environment-breakdown-leonardo-betancur/',
-      note: '非破坏建模、科幻贴图与 Unreal Engine 4.26 动态光照。',
-    },
-    {
-      outlet: 'Renderout.es',
-      title: 'Lady María 三维角色分解',
-      href: 'https://www.blendernation.com/headers/bloodborne-fan-art-lady-maria/',
-      note: '在 Blender 中完成《血源诅咒》同人角色的雕刻、贴图与渲染。刊于 Renderout! 2025 年 3 月第 43 期。',
-    },
+    { outlet: 'The Rookies', title: 'Tactical Girl — 完全在 Blender 中制作的概念', year: '2025' },
+    { outlet: 'RenderHub', title: 'The Handless Girl 与她的机械之美', year: '2025' },
+    { outlet: '80 Level', title: '用 Substance Painter 与 UE5 制作写实科幻场景', year: '2022' },
+    { outlet: '80 Level', title: '把经典诺基亚做成掌机的三维道具', year: '2024' },
+    { outlet: 'Renderout!', title: 'Lady María 同人作品（Blender 制作）', year: '2025' },
+    { outlet: 'Games Artist UK', title: 'REVOVER：科幻机库 — 三维场景分解', year: '2021' },
   ],
 } as const;
