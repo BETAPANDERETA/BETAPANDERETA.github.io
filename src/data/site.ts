@@ -20,8 +20,8 @@ export const titles = {
 } as const;
 
 export const descriptions = {
-  en: '3D Environment & Prop Artist for AAA games. Modular environments, hard-surface props, and real-time scenes in Unreal Engine 5, Blender, Plasticity, and Substance. Production credits include Streamline Studios, Gamecan, Globant (contractor for TiMi / Tencent), and Dekogon.',
-  zh: '面向 3A 游戏的三维场景与道具美术。擅长模块化场景、硬表面道具与实时画面，使用 Unreal Engine 5、Blender、Plasticity 与 Substance。曾任职或外包合作于 Streamline Studios、Gamecan、Globant（TiMi / 腾讯外包项目）及 Dekogon 等团队。',
+  en: "5+ years crafting game-ready assets for studios like Magic Media, Dekogon, Gamecan, and Streamline Studios. I've shipped work with teams across Asia, Europe, and the Americas.",
+  zh: '五年以上为游戏制作可进引擎资产的经验，曾与 Magic Media、Dekogon、Gamecan、Streamline Studios 等工作室合作，并与亚洲、欧洲及美洲的团队交付项目。',
 } as const;
 
 export function pageTitle(locale: Locale, page?: string): string {
