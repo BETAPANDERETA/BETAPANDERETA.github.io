@@ -15,8 +15,8 @@ export const SITE = {
 } as const;
 
 export const titles = {
-  en: 'Leonardo Betancur Díaz · BETA · 3D Environment & Prop Artist',
-  zh: 'Leonardo Betancur Díaz · BETA · 三维场景与道具美术',
+  en: 'Leonardo Betancur Díaz · 3D Artist',
+  zh: 'Leonardo Betancur Díaz · 3D Artist',
 } as const;
 
 export const descriptions = {
